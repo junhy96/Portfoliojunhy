@@ -313,7 +313,8 @@
             "w-odin-detect",
             "w-lostark-giyen",
             "w-dressroom",
-            "w-beast-friends"
+            "w-beast-friends",
+            "w-assetsorter"
           ],
           "timeline": []
         },
@@ -341,7 +342,9 @@
         "name": "newb",
         "tag": "newb",
         "hide": {
-          "works": [],
+          "works": [
+            "w-assetsorter"
+          ],
           "timeline": [
             "t9pm4zcs4",
             "tuc2jvtb8"
@@ -355,7 +358,9 @@
         "name": "원티드",
         "tag": "wanted",
         "hide": {
-          "works": [],
+          "works": [
+            "w-assetsorter"
+          ],
           "timeline": []
         },
         "site": {
@@ -373,7 +378,8 @@
             "w-lies-of-p-chapter",
             "w-steampunk-boss",
             "w-lostark-giyen",
-            "w-dressroom"
+            "w-dressroom",
+            "w-assetsorter"
           ],
           "timeline": [
             "t9pm4zcs4"
@@ -415,7 +421,8 @@
             "w-arachne",
             "w-lies-of-p-chapter",
             "w-steampunk-boss",
-            "w-odin-detect"
+            "w-odin-detect",
+            "w-assetsorter"
           ],
           "timeline": [
             "t9pm4zcs4",
@@ -462,7 +469,8 @@
             "w-odin-detect",
             "w-lostark-giyen",
             "w-dressroom",
-            "w-bangjangbot"
+            "w-bangjangbot",
+            "w-assetsorter"
           ],
           "timeline": [
             "t9pm4zcs4"
@@ -506,7 +514,8 @@
             "w-steampunk-boss",
             "w-nameless-knights",
             "w-lostark-giyen",
-            "w-dressroom"
+            "w-dressroom",
+            "w-assetsorter"
           ],
           "timeline": []
         },
@@ -555,7 +564,8 @@
             "w-odin-detect",
             "w-lostark-giyen",
             "w-dressroom",
-            "w-bangjangbot"
+            "w-bangjangbot",
+            "w-assetsorter"
           ],
           "timeline": []
         },
@@ -623,6 +633,7 @@
           "w-gamedesign-workbench",
           "w-obung",
           "w-bangjangbot",
+          "w-assetsorter",
           "w-studio",
           "w-beast-friends",
           "w-part-break",
@@ -650,7 +661,8 @@
             "w-lostark-giyen",
             "w-dressroom",
             "w-studio",
-            "w-bangjangbot"
+            "w-bangjangbot",
+            "w-assetsorter"
           ],
           "timeline": [
             "t9pm4zcs4",
@@ -739,7 +751,8 @@
             "w-dressroom",
             "w-lostark-giyen",
             "w-obung",
-            "w-bangjangbot"
+            "w-bangjangbot",
+            "w-assetsorter"
           ],
           "timeline": []
         },
@@ -798,46 +811,6 @@
     }
   },
   "projects": [
-    {
-      "id": "w-assetsorter",
-      "title": "AssetSorter (에셋 정리 도우미)",
-      "subtitle": "도트 에셋 정리 · 애니메이션 겹치기 · 판정 편집 · 유니티 내보내기 툴",
-      "category": "로컬 웹 툴",
-      "year": "2026",
-      "docType": "툴 제작",
-      "tags": [
-        "에셋 파이프라인",
-        "스프라이트 애니메이션",
-        "유니티 내보내기"
-      ],
-      "summary": "itch.io 도트 에셋 팩을 통째로 넣으면 종류를 나누고 시트를 프레임으로 자르며, 여러 애니메이션을 겹치고 판정·이벤트를 붙여 유니티로 바로 내보내는 툴",
-      "description": "팩 종류와 칸 크기를 자동으로 판단하고, 틈 없이 붙은 프레임 시트도 이름 짝과 모양·색이 닮았는지 보고 나눕니다.\n겹치기 타임라인으로 줄(레이어)마다 애니메이션을 넣어 새 애니메이션을 만듭니다. 빈 시간, 프레임별 넣기 체크, 크기·좌표 조절을 할 수 있습니다.\n공격·피격 판정 상자를 자동으로 만들고 끌어서 고칩니다. 프레임 이벤트(타격·효과·소리), 어니언 스킨, Ctrl+Z 되돌리기도 있습니다.\n유니티용 .png·.meta·.anim·.controller·.prefab을 만들고, 시트 + JSON 한 양식으로 내보내 다른 겹치기에 다시 넣을 수 있습니다.\n검증: 유니티 6에서 기본 .anim 내보내기를 불러 오류 0, 유니티가 직접 만든 .anim과 내용이 같았습니다. 자동 규칙을 바꿀 때마다 팩 9개를 전후로 비교했고(바뀐 팩 2개, 나머지 7개 그대로), 겹친 결과를 다시 넣었을 때 판정 상자 좌표가 원래 줄들과 같았습니다.\nAI 활용과 내 판단: Claude Code로 1인 개발했습니다(2026-12-04~05). 코드는 AI가 쓰고, 기능 요구·보안 규칙·검증 기준은 제가 정했습니다. 첫 자동 나누기 규칙이 기차 한 칸, 스크롤바까지 잘못 자르는 것을 직접 찾아 규칙을 고치게 했고, 받은 팩 그림은 AI 서비스에 올리지 않고 숫자로만 확인했습니다.",
-      "why": "도트 에셋 팩은 파일이 수천 개라(키보드 팩 3,620개, UI 팩 약 4,600장) 시트를 칸으로 자르고, 프레임 시간을 맞추고, 엔진에 넣는 일을 손으로 반복해야 했습니다.\n몸·무기·이펙트를 따로 받은 애니메이션을 겹쳐 보고 판정 상자를 붙일 도구도 없었습니다.",
-      "intent": "원본은 건드리지 않고, 팩을 넣으면 바로 보고 재생하고 내보내게 하고자 했습니다.\n2D 도트 액션 게임 제작 경험을 바탕으로 줄마다 겹치기, 시간이 길면 긴 칸, 프레임별 판정·이벤트 같은 작업 방식을 직접 설계했습니다.\n자동으로 정하되 사람이 고칠 수 있게 하고, 고친 것은 기억해 같은 모양 파일에 함께 적용하는 것이 목표였습니다.",
-      "stack": [
-        "Claude Code",
-        "Python",
-        "Vanilla JS · Canvas",
-        "Unity YAML",
-        "Git"
-      ],
-      "link": "https://assetsorter-demo.pages.dev",
-      "linkLabel": "웹 체험판",
-      "thumb": "uploads/works/assetsorter-thumb-v2.jpg",
-      "visible": false,
-      "createdAt": "2026-12-06T09:00:00.000Z",
-      "updatedAt": "2026-12-06T12:00:00.000Z",
-      "pdf": "uploads/works/assetsorter.pdf",
-      "pdfName": "에셋_관리기_AssetSorter_기획서.pdf",
-      "pdfSize": "2319151",
-      "video": "https://www.youtube.com/watch?v=7i1HmES2fQk",
-      "extraLinks": [
-        {
-          "label": "GitHub 저장소",
-          "url": "https://github.com/junhy96/AssetEditor"
-        }
-      ]
-    },
     {
       "id": "w-anton-raid",
       "title": "안톤 레이드 분석과 개선안",
@@ -1196,6 +1169,46 @@
         {
           "label": "메이플 길드 봇 영상",
           "url": "https://www.youtube.com/watch?v=YvJER0d76zw"
+        }
+      ]
+    },
+    {
+      "id": "w-assetsorter",
+      "title": "AssetSorter (에셋 정리 도우미)",
+      "subtitle": "도트 에셋 정리 · 애니메이션 겹치기 · 판정 편집 · 유니티 내보내기 툴",
+      "category": "로컬 웹 툴",
+      "year": "2026",
+      "docType": "툴 제작",
+      "tags": [
+        "에셋 파이프라인",
+        "스프라이트 애니메이션",
+        "유니티 내보내기"
+      ],
+      "summary": "itch.io 도트 에셋 팩을 통째로 넣으면 종류를 나누고 시트를 프레임으로 자르며, 여러 애니메이션을 겹치고 판정·이벤트를 붙여 유니티로 바로 내보내는 툴",
+      "description": "팩 종류와 칸 크기를 자동으로 판단하고, 틈 없이 붙은 프레임 시트도 이름 짝과 모양·색이 닮았는지 보고 나눕니다.\n겹치기 타임라인으로 줄(레이어)마다 애니메이션을 넣어 새 애니메이션을 만듭니다. 빈 시간, 프레임별 넣기 체크, 크기·좌표 조절을 할 수 있습니다.\n공격·피격 판정 상자를 자동으로 만들고 끌어서 고칩니다. 프레임 이벤트(타격·효과·소리), 어니언 스킨, Ctrl+Z 되돌리기도 있습니다.\n유니티용 .png·.meta·.anim·.controller·.prefab을 만들고, 시트 + JSON 한 양식으로 내보내 다른 겹치기에 다시 넣을 수 있습니다.\n검증: 유니티 6에서 기본 .anim 내보내기를 불러 오류 0, 유니티가 직접 만든 .anim과 내용이 같았습니다. 자동 규칙을 바꿀 때마다 팩 9개를 전후로 비교했고(바뀐 팩 2개, 나머지 7개 그대로), 겹친 결과를 다시 넣었을 때 판정 상자 좌표가 원래 줄들과 같았습니다.\nAI 활용과 내 판단: Claude Code로 1인 개발했습니다(2026-12-04~05). 코드는 AI가 쓰고, 기능 요구·보안 규칙·검증 기준은 제가 정했습니다. 첫 자동 나누기 규칙이 기차 한 칸, 스크롤바까지 잘못 자르는 것을 직접 찾아 규칙을 고치게 했고, 받은 팩 그림은 AI 서비스에 올리지 않고 숫자로만 확인했습니다.",
+      "why": "도트 에셋 팩은 파일이 수천 개라(키보드 팩 3,620개, UI 팩 약 4,600장) 시트를 칸으로 자르고, 프레임 시간을 맞추고, 엔진에 넣는 일을 손으로 반복해야 했습니다.\n몸·무기·이펙트를 따로 받은 애니메이션을 겹쳐 보고 판정 상자를 붙일 도구도 없었습니다.",
+      "intent": "원본은 건드리지 않고, 팩을 넣으면 바로 보고 재생하고 내보내게 하고자 했습니다.\n2D 도트 액션 게임 제작 경험을 바탕으로 줄마다 겹치기, 시간이 길면 긴 칸, 프레임별 판정·이벤트 같은 작업 방식을 직접 설계했습니다.\n자동으로 정하되 사람이 고칠 수 있게 하고, 고친 것은 기억해 같은 모양 파일에 함께 적용하는 것이 목표였습니다.",
+      "stack": [
+        "Claude Code",
+        "Python",
+        "Vanilla JS · Canvas",
+        "Unity YAML",
+        "Git"
+      ],
+      "link": "https://assetsorter-demo.pages.dev",
+      "linkLabel": "웹 체험판",
+      "thumb": "uploads/works/assetsorter-thumb-v2.jpg",
+      "visible": true,
+      "createdAt": "2026-12-06T09:00:00.000Z",
+      "updatedAt": "2026-12-06T12:00:00.000Z",
+      "pdf": "uploads/works/assetsorter.pdf",
+      "pdfName": "에셋_관리기_AssetSorter_기획서.pdf",
+      "pdfSize": "2319151",
+      "video": "https://www.youtube.com/watch?v=7i1HmES2fQk",
+      "extraLinks": [
+        {
+          "label": "GitHub 저장소",
+          "url": "https://github.com/junhy96/AssetEditor"
         }
       ]
     },
