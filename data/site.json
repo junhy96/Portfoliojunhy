@@ -710,7 +710,6 @@
         "tag": "saramin",
         "hide": {
           "works": [
-            "w-stellar-belial",
             "w-beast-friends",
             "w-part-break",
             "w-arachne",
@@ -740,6 +739,7 @@
           "w-studio",
           "w-assetsorter",
           "w-gamedesign-workbench",
+          "w-stellar-belial",
           "w-nameless-knights"
         ]
       },
@@ -748,7 +748,6 @@
         "tag": "jobkorea",
         "hide": {
           "works": [
-            "w-stellar-belial",
             "w-beast-friends",
             "w-part-break",
             "w-arachne",
@@ -778,6 +777,7 @@
           "w-studio",
           "w-assetsorter",
           "w-gamedesign-workbench",
+          "w-stellar-belial",
           "w-nameless-knights"
         ]
       }
