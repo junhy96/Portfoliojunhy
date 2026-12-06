@@ -1102,11 +1102,11 @@
       "thumb": "uploads/works/bangjangbot-thumb.jpg",
       "pdf": "uploads/works/bangjangbot.pdf",
       "pdfName": "방장봇_기능기획서_실행환경_OCR톡게시판리더.pdf",
-      "pdfSize": "3619082",
+      "pdfSize": "6037051",
       "video": "https://www.youtube.com/watch?v=YvJER0d76zw",
       "visible": true,
       "createdAt": "2026-12-06T09:00:00.000Z",
-      "updatedAt": "2026-12-06T09:00:00.000Z",
+      "updatedAt": "2026-12-06T10:00:00.000Z",
       "gallery": [
         {
           "src": "uploads/works/gallery/bang-1-arch.jpg",
@@ -1148,6 +1148,12 @@
           "src": "uploads/works/gallery/obung-0b-bot-chat.png",
           "caption": "!봇 · 방에서 물어보면 Claude가 답하는 AI 대화 (다른 멤버 이름은 모자이크)",
           "w": 367,
+          "side": true
+        },
+        {
+          "src": "uploads/works/gallery/bang-11-chat.jpg",
+          "caption": "예시 방 · !남은벙 · !내기한 · !결정석 · !경험치 · !스타포스 (방 · 닉네임은 지어낸 것, 봇 답은 서버 코드를 돌린 그대로)",
+          "w": 1300,
           "side": true
         },
         {
@@ -1502,5 +1508,5 @@
       "intent": "직접 피드백을 듣지 못해도, 접속 이력으로 약한 부분을 찾아 고치는 것이 가장 큰 목표였습니다.\n지원처마다 링크를 따로 만들어, 회사별로 어떤 기획서를 열어 봤는지 나눠 보고자 했습니다.\n기획서별 체류 시간(실제로 본 시간·읽은 쪽·끝까지 본 비율)과 섹션·기기별 클릭 히트맵으로, 어떤 기획서를 깊게 읽고 어디서 멈추는지 확인하려 했습니다.\n반응이 약한 기획서와 이력서 항목부터 손보기 위해서입니다."
     }
   ],
-  "rev": 1796548141412
+  "rev": 1796550160157
 }
