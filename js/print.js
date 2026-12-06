@@ -8,8 +8,8 @@
  *   &from=태그     링크 프리셋에서 숨긴 기획서·연혁은 인쇄에서도 뺌
  * 사이트와 같은 data/site.json을 읽어 A4 문서로 그리고, 다 그려지면 인쇄 창을 엶
  */
-import { timelineItems, careerTotal } from './timeline.js?v=202612061548';
-import { cleanTag } from './analytics.js?v=202612061548';
+import { timelineItems, careerTotal } from './timeline.js?v=202612061552';
+import { cleanTag } from './analytics.js?v=202612061552';
 
 const q = new URLSearchParams(location.search);
 const part = q.get('part') || 'resume';
@@ -153,8 +153,8 @@ function toolBars(tools, withDesc) {
 function resume(data) {
   const s = data.settings;
   const tl = timelineItems(s);
-  const career = tl.filter((x) => x.type !== '교육').slice().reverse();
-  const edu = tl.filter((x) => x.type === '교육').slice().reverse();
+  const career = tl.filter((x) => x.type !== '교육'); // timelineItems가 이미 최근 것부터
+  const edu = tl.filter((x) => x.type === '교육');
   const tools = (s.skillChart || []).filter((x) => x && x.group === 'tool' && x.name);
   // 1쪽: 사진 · 간략 소개(Who?) · 경력 · 교육 · 툴
   const head = header(s, '이력서');

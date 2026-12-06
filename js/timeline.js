@@ -67,7 +67,7 @@ export function timelineItems(s) {
   return raw
     .filter((x) => x && (x.title || x.period))
     .map((x, i) => ({ ...x, type: ICON[x.type] ? x.type : x.type ? '기타' : '', tasks: tasksOf(x), _k: keyOf(x), _i: i }))
-    .sort((a, b) => a._k - b._k || a._i - b._i);
+    .sort((a, b) => b._k - a._k || a._i - b._i); // 최근 것부터 (지금 하는 일이 맨 앞)
 }
 
 export function renderTimeline(root, items, { onFocus } = {}) {

@@ -1,9 +1,9 @@
-import { MorphStage, FallbackStage } from './morph.js?v=202612061548';
-import { PdfViewer } from './pdf-viewer.js?v=202612061548';
-import { renderSkillChart, renderToolBars } from './skills.js?v=202612061548';
-import { renderTimeline, timelineItems, careerTotal } from './timeline.js?v=202612061548';
-import { initWorks } from './works.js?v=202612061548';
-import { initAnalytics, cleanTag } from './analytics.js?v=202612061548';
+import { MorphStage, FallbackStage } from './morph.js?v=202612061552';
+import { PdfViewer } from './pdf-viewer.js?v=202612061552';
+import { renderSkillChart, renderToolBars } from './skills.js?v=202612061552';
+import { renderTimeline, timelineItems, careerTotal } from './timeline.js?v=202612061552';
+import { initWorks } from './works.js?v=202612061552';
+import { initAnalytics, cleanTag } from './analytics.js?v=202612061552';
 
 // 관리자 대시보드의 클릭 히트맵 미리보기용 (?embed): 기록·전환 버튼 없이 화면만
 const EMBED = new URLSearchParams(location.search).has('embed');
@@ -117,7 +117,8 @@ function render({ settings: s, projects }) {
   };
   const tl = timelineItems(s);
   const years = tl.map((x) => Math.floor(x._k / 100)).filter(Boolean);
-  if (years.length) binds.timelineRange = years[0] === years[years.length - 1] ? String(years[0]) : `${years[0]} — ${years[years.length - 1]}`;
+  const lo = Math.min(...years), hi = Math.max(...years);
+  if (years.length) binds.timelineRange = lo === hi ? String(lo) : `${lo} — ${hi}`;
   if (matchMedia('(hover: none)').matches) binds.worksIntro = String(binds.worksIntro || '').replace(/클릭하면/g, '누르면').replace(/클릭해/g, '눌러');
   $$('[data-bind]').forEach((n) => (n.textContent = binds[n.dataset.bind] ?? ''));
   // 지원처 링크에서 켠 경우: Career 옆에 작은 회색 글씨로 총경력
@@ -150,9 +151,9 @@ function render({ settings: s, projects }) {
     skills: () => skills.map((t) => el('li', { textContent: t })),
     // 툴 이름으로 로고 찾기 (스킬 차트와 같은 아이콘 모음): 키나 이름이 같으면, 'Unreal Engine' → unreal 처럼
     career: () =>
-      tl.filter((x) => x.type !== '교육').slice().reverse().map((x) => el('li', {}, el('time', { textContent: x.period || '' }), el('div', {}, el('strong', { textContent: x.title || '' }), x.org ? el('span', { textContent: x.org }) : null))),
+      tl.filter((x) => x.type !== '교육').map((x) => el('li', {}, el('time', { textContent: x.period || '' }), el('div', {}, el('strong', { textContent: x.title || '' }), x.org ? el('span', { textContent: x.org }) : null))),
     education: () =>
-      tl.filter((x) => x.type === '교육').slice().reverse().map((x) => el('li', {}, el('time', { textContent: x.period || '' }), el('div', {}, el('strong', { textContent: x.title || '' }), x.org ? el('span', { textContent: x.org }) : null))),
+      tl.filter((x) => x.type === '교육').map((x) => el('li', {}, el('time', { textContent: x.period || '' }), el('div', {}, el('strong', { textContent: x.title || '' }), x.org ? el('span', { textContent: x.org }) : null))),
     tools: () =>
       tools.map((t) => {
         const icons = window.SKILL_ICONS || {};
@@ -195,7 +196,7 @@ function render({ settings: s, projects }) {
     if (im && src) im.src = src;
   };
   dockImg('.hd-card.c1 img', projects.find((p) => p.thumb || p.cover)?.thumb || projects.find((p) => p.cover)?.cover);
-  dockImg('.hd-card.c3 img', tl.slice().reverse().find((x) => x.image)?.image);
+  dockImg('.hd-card.c3 img', tl.find((x) => x.image)?.image);
   renderTimeline($('#timeline-track'), tl, { onFocus: (it) => onTimelineFocus?.(it) });
 
   // 박스 안의 정지 이미지 (Pixel 스타일에서 캔버스가 없는 섹션에 보임)
@@ -497,7 +498,7 @@ function forceDesktop(on) {
 }
 
 // 배포 직후 브라우저에 남은 예전 index.html이 새 main.js를 부르면 화면 일부가 비는 일이 있어 한 번 새로 고침
-const BUILD = '?v=202612061548';
+const BUILD = '?v=202612061552';
 function staleHtml() {
   const src = document.querySelector('script[src*="js/main.js"]')?.getAttribute('src') || '';
   const v = (src.match(/\?v=\w+/) || [''])[0];
