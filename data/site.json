@@ -821,12 +821,22 @@
         "Unity YAML",
         "Git"
       ],
-      "link": "https://github.com/junhy96/AssetEditor",
-      "linkLabel": "GitHub 저장소",
+      "link": "https://assetsorter-demo.pages.dev",
+      "linkLabel": "웹 체험판",
       "thumb": "uploads/works/assetsorter-thumb.jpg",
       "visible": false,
       "createdAt": "2026-12-06T09:00:00.000Z",
-      "updatedAt": "2026-12-06T09:00:00.000Z"
+      "updatedAt": "2026-12-06T12:00:00.000Z",
+      "pdf": "uploads/works/assetsorter.pdf",
+      "pdfName": "에셋_관리기_AssetSorter_기획서.pdf",
+      "pdfSize": "2319151",
+      "video": "https://www.youtube.com/watch?v=7i1HmES2fQk",
+      "extraLinks": [
+        {
+          "label": "GitHub 저장소",
+          "url": "https://github.com/junhy96/AssetEditor"
+        }
+      ]
     },
     {
       "id": "w-anton-raid",

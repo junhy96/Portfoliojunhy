@@ -1299,7 +1299,7 @@ body.viewer-open .topbar-print { opacity: 0; pointer-events: none; }
 .vbtn.plan-btn.is-back { background: none; color: var(--pt-accent); border-color: rgba(var(--key-rgb), .55); font-weight: 500; }
 .vbtn.plan-btn[hidden] { display: none; }
 /* 기획서를 보는 중에는 확대·쪽 표시, 영상·화면을 보는 중에는 숨김 */
-.viewer:not(.is-video) .site-link, .viewer:not(.is-video) .yt-link { display: none; }
+.viewer:not(.is-video):not(.has-strip) .site-link, .viewer:not(.is-video):not(.has-strip) .yt-link { display: none; }
 
 /* ===================== 첫 페이지 바로가기: 크게 · 단순하게 · 마우스를 올리면 흔들림 =====================
    설명 문구 없이 번호 · 이름 · 화살표만. 높이를 키워 누르기 쉽게 */

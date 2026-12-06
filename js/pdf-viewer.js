@@ -271,6 +271,7 @@ export class PdfViewer {
       why.hidden = false;
     } else if (frame.parentElement !== $('viewer-video')) $('viewer-video').prepend(frame);
     why.classList.toggle('has-video', two || stripPdf);
+    this.root.classList.toggle('has-strip', two || stripPdf); // 영상이 위 띠에 있으면 기획서를 볼 때도 사이트 · 영상 링크를 보임
     // 추가 링크 중 유튜브 영상이 있으면 띠에 두 번째 플레이어를 나란히 (예: 오벙없 + 메이플 길드 봇)
     why.querySelector('.video-frame.is-extra')?.remove();
     const ex = (two || stripPdf) && (this.project?.extraLinks || []).map((l) => /(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/.exec(l?.url || '')).find(Boolean);
