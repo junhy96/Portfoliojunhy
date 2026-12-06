@@ -330,6 +330,7 @@
         "order": [
           "w-gamedesign-workbench",
           "w-obung",
+          "w-bangjangbot",
           "w-studio",
           "w-stellar-belial",
           "w-part-break",
@@ -392,6 +393,7 @@
           "w-midcore-rpg",
           "w-part-break",
           "w-obung",
+          "w-bangjangbot",
           "w-stellar-belial",
           "w-arachne",
           "w-browndust2",
@@ -443,6 +445,7 @@
           "w-nameless-knights",
           "w-arachne",
           "w-obung",
+          "w-bangjangbot",
           "w-lies-of-p-chapter",
           "w-steampunk-boss",
           "w-odin-detect",
@@ -458,7 +461,8 @@
             "w-beast-friends",
             "w-odin-detect",
             "w-lostark-giyen",
-            "w-dressroom"
+            "w-dressroom",
+            "w-bangjangbot"
           ],
           "timeline": [
             "t9pm4zcs4"
@@ -482,6 +486,7 @@
           "w-nameless-knights",
           "w-midcore-rpg",
           "w-obung",
+          "w-bangjangbot",
           "w-beast-friends",
           "w-odin-detect",
           "w-lostark-giyen",
@@ -522,6 +527,7 @@
           "w-lies-of-p-chapter",
           "w-odin-detect",
           "w-obung",
+          "w-bangjangbot",
           "w-beast-friends",
           "w-arachne",
           "w-browndust2",
@@ -548,7 +554,8 @@
             "w-steampunk-boss",
             "w-odin-detect",
             "w-lostark-giyen",
-            "w-dressroom"
+            "w-dressroom",
+            "w-bangjangbot"
           ],
           "timeline": []
         },
@@ -569,6 +576,7 @@
           "w-gamedesign-workbench",
           "w-stellar-belial",
           "w-obung",
+          "w-bangjangbot",
           "w-beast-friends",
           "w-part-break",
           "w-arachne",
@@ -614,6 +622,7 @@
           "w-stellar-belial",
           "w-gamedesign-workbench",
           "w-obung",
+          "w-bangjangbot",
           "w-studio",
           "w-beast-friends",
           "w-part-break",
@@ -640,7 +649,8 @@
             "w-odin-detect",
             "w-lostark-giyen",
             "w-dressroom",
-            "w-studio"
+            "w-studio",
+            "w-bangjangbot"
           ],
           "timeline": [
             "t9pm4zcs4",
@@ -664,6 +674,7 @@
           "w-lies-of-p-chapter",
           "w-gamedesign-workbench",
           "w-obung",
+          "w-bangjangbot",
           "w-beast-friends",
           "w-browndust2",
           "w-nameless-knights",
@@ -699,6 +710,7 @@
           "w-assetsorter",
           "w-studio",
           "w-obung",
+          "w-bangjangbot",
           "w-gamedesign-workbench",
           "w-anton-raid",
           "w-arachne",
@@ -726,7 +738,8 @@
             "w-browndust2",
             "w-dressroom",
             "w-lostark-giyen",
-            "w-obung"
+            "w-obung",
+            "w-bangjangbot"
           ],
           "timeline": []
         },
@@ -752,6 +765,7 @@
           "w-dressroom",
           "w-lostark-giyen",
           "w-obung",
+          "w-bangjangbot",
           "w-studio"
         ]
       }
@@ -1060,6 +1074,108 @@
           "url": "https://www.youtube.com/watch?v=YvJER0d76zw"
         }
       ]
+    },
+    {
+      "id": "w-bangjangbot",
+      "title": "방장봇",
+      "subtitle": "카카오톡 길드 · 모임방 봇 · AI 대화 · 넥슨 Open API · OCR 톡게시판 리더",
+      "category": "카카오톡 봇",
+      "year": "2026",
+      "docType": "툴 제작",
+      "tags": [
+        "Claude API",
+        "넥슨 Open API",
+        "OCR"
+      ],
+      "summary": "카카오톡 방에서 명령 한 줄로 메이플 정보 · 날씨 · 지하철 · 모임 일정을 답하고, 「봇아」 한마디에 AI가 도구를 골라 실제 데이터로 답하는 봇. 봇 PC부터 서버 · 운영툴까지 1인 개발",
+      "description": "메이플스토리 길드방과 오프라인 모임 오픈채팅방(약 60명 × 3곳)에서 쓰는 카카오톡 봇입니다. 명령은 39종이고, 넥슨 Open API로 캐릭터 · 경험치 · 길드 단체 사진 카드를 그려 사진으로 답하고, 금요일에는 썬데이 메이플 공지를 알아서 올립니다.\nAI 대화는 Claude API에 날씨(Open-Meteo) · 지하철(서울 열린데이터광장) · 모임 목록(DB) · 웹 검색 도구를 붙여, 날씨 · 막차 · 모임은 도구가 준 값으로만 답하게 했습니다. 기본 꺼짐, 방별 한도, 48초 시간 예산, 충전 금액 추적과 시험 호출로 비용과 실패를 운영툴에서 봅니다.\n넥슨 키는 데이터 주인에 맞춰 나눴습니다. 공개 정보는 운영자 서비스 키 하나로, 숙제 · 강화 기록처럼 계정 주인만 보는 데이터는 길드원이 등록한 본인 키(AES-256-GCM 암호화 보관)로 부릅니다.\n카카오톡에는 봇 API가 없어 봇 PC가 PC 카카오톡 창을 1.5초마다 복사로 읽고 붙여넣기로 답합니다. 처음엔 에뮬레이터 + Iris로 돌렸지만 봇 계정 이용보호조치 뒤 윈도우 미니 PC로 옮겼고, Iris와 같은 창구를 흉내 내 서버는 고치지 않았습니다.\n톡게시판 일정과 참석자 명단은 글자로 꺼낼 수 없는 그림이라, PP-OCRv5 한국어 모델(OpenVINO)로 읽고 기준 닉네임 대조 · 두 배율 확인 · 인원수 대조로 틀린 명단을 막습니다.",
+      "why": "길드원이 캐릭터 정보 · 이벤트 · 결정석 가격을 보려면 게임 밖 사이트를 여러 곳 돌아야 했습니다.\n모임방은 하루 수백 개 메시지 속에서 남은 자리와 빠진 사람을 놓쳤습니다.\n「오늘 비 와?」, 「사당 막차 몇 시?」 같은 질문을 방에서 바로 하고 싶었습니다.",
+      "intent": "새 앱을 깔게 하지 않고, 사람들이 이미 있는 카카오톡 방에서 바로 묻고 답을 받게 하려 했습니다.\nAI는 기본 꺼짐 · 켠 방에서만 · 한도 안에서 · 도구 값으로만 답하게 해 비용과 엉뚱한 답을 막고자 했습니다.\n카카오톡 DB · 통신은 건드리지 않고, 참석 버튼은 절대 누르지 않으며, OCR 그림은 PC 밖으로 보내지 않는 것을 원칙으로 했습니다.\n실행 환경이 바뀌어도 서버는 그대로 두도록 경계를 나눴습니다.",
+      "stack": [
+        "Claude API",
+        "넥슨 Open API",
+        "Node.js · Vercel",
+        "Neon Postgres",
+        "Python",
+        "RapidOCR · OpenVINO"
+      ],
+      "thumb": "uploads/works/bangjangbot-thumb.jpg",
+      "pdf": "uploads/works/bangjangbot.pdf",
+      "pdfName": "방장봇_기능기획서_실행환경_OCR톡게시판리더.pdf",
+      "pdfSize": "3619082",
+      "video": "https://www.youtube.com/watch?v=YvJER0d76zw",
+      "visible": true,
+      "createdAt": "2026-12-06T09:00:00.000Z",
+      "updatedAt": "2026-12-06T09:00:00.000Z",
+      "gallery": [
+        {
+          "src": "uploads/works/gallery/bang-1-arch.jpg",
+          "caption": "전체 구조 · 봇 PC는 카카오톡을 읽고 쓰기만, 외부 API와 키는 모두 서버에",
+          "w": 1300
+        },
+        {
+          "src": "uploads/works/gallery/bang-3-api.jpg",
+          "caption": "API · 키 · 기능 연결표 · 명령마다 부르는 API, 쓰는 키, 밖으로 보내는 것",
+          "w": 1300
+        },
+        {
+          "src": "uploads/works/gallery/bang-2-detect.jpg",
+          "caption": "메시지 감지 · 1.5초마다 방 창을 복사로 읽어 새 글만 골라 서버로",
+          "w": 1300
+        },
+        {
+          "src": "uploads/works/gallery/bang-4-ai.jpg",
+          "caption": "AI 대화 · Claude가 날씨 · 지하철 · 모임 목록 · 웹 검색 도구를 골라 쓰고 받은 값으로만 답함",
+          "w": 1300
+        },
+        {
+          "src": "uploads/works/gallery/bang-9-iris.jpg",
+          "caption": "실행 환경 · Iris 모양 창구를 경계로 에뮬레이터에서 미니 PC로 앞단만 교체",
+          "w": 1300
+        },
+        {
+          "src": "uploads/works/gallery/bang-10-ocr.jpg",
+          "caption": "OCR 톡게시판 리더 · 일정 하나를 읽는 순서 ([참석] · [불참]은 누르지 않음)",
+          "w": 1300
+        },
+        {
+          "src": "uploads/works/gallery/obung-0-server-pc.jpg",
+          "caption": "봇 PC · 왼쪽은 봇 실행 로그, 가운데 · 오른쪽은 봇이 읽고 답하는 카카오톡 방 (이름은 모자이크)",
+          "w": 2000,
+          "side": true
+        },
+        {
+          "src": "uploads/works/gallery/obung-0b-bot-chat.png",
+          "caption": "!봇 · 방에서 물어보면 Claude가 답하는 AI 대화 (다른 멤버 이름은 모자이크)",
+          "w": 367,
+          "side": true
+        },
+        {
+          "src": "uploads/works/gallery/bang-5-exp.jpg",
+          "caption": "!경험치 · 넥슨 API(서비스 키)로 7일 경험치를 그려 사진으로 답장",
+          "w": 900,
+          "side": true
+        },
+        {
+          "src": "uploads/works/gallery/bang-6-photo.jpg",
+          "caption": "!가족사진 · 길드 API로 길드원 단체 사진 (길드원 이름은 모자이크)",
+          "w": 900,
+          "side": true
+        },
+        {
+          "src": "uploads/works/gallery/bang-7-homework.jpg",
+          "caption": "!숙제 · 길드원이 등록한 본인 키로만 부르는 스케줄러 API",
+          "w": 900,
+          "side": true
+        },
+        {
+          "src": "uploads/works/gallery/bang-8-admin.jpg",
+          "caption": "운영툴 · AI 대화의 모델 · 한도 · 도구 · 충전 금액 설정 (빈 DB로 찍은 화면)",
+          "w": 1300,
+          "side": true
+        }
+      ],
+      "sideTitle": "실제 방 · 결과 화면"
     },
     {
       "id": "w-beast-friends",
@@ -1386,5 +1502,5 @@
       "intent": "직접 피드백을 듣지 못해도, 접속 이력으로 약한 부분을 찾아 고치는 것이 가장 큰 목표였습니다.\n지원처마다 링크를 따로 만들어, 회사별로 어떤 기획서를 열어 봤는지 나눠 보고자 했습니다.\n기획서별 체류 시간(실제로 본 시간·읽은 쪽·끝까지 본 비율)과 섹션·기기별 클릭 히트맵으로, 어떤 기획서를 깊게 읽고 어디서 멈추는지 확인하려 했습니다.\n반응이 약한 기획서와 이력서 항목부터 손보기 위해서입니다."
     }
   ],
-  "rev": 1796226596824
+  "rev": 1796548141412
 }
