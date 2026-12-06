@@ -65,7 +65,7 @@
   - 사용 기술: GitHub, Vercel, Supabase, Claude Console, Cloudflare Pages, Playwright
   - 대화 내보내기 파일만 올리면 가장 붐빈 날·시간, 누가 무슨 말을 했는지, 멤버 지역 지도, 벙이 열린 동네, 벙 캘린더, 자주 나온 단어를 한 화면에 보여줍니다. 대화 원문은 서버로 보내지 않고 브라우저 안에서만 분석합니다. 벙 일정·인원 DB에서는 멤버가 벙을 열고 참가·대기·취소하며, 남은 자리에 여러 명이 동시에 신청해도 정원을 넘지 않도록 서버에서 막습니다. 사이트는 Vanilla JS · Cloudflare Pages · Supabase(카카오 로그인, RLS), 방장봇 서버는 Vercel, 코드는 GitHub로 관리하며 1인 개발했고, Claude Console에서 발급한 Claude API를 봇에 연결했습니다. Playwright 테스트로 화면과 동시 신청을 검증했습니다. 기획서·인수인계서를 먼저 쓰고 AI 에이전트가 구현하게 했고, 대화 원문을 서버로 보내지 않는 규칙은 테스트로 지켰습니다.
   - 키워드: 웹서비스, 대화 분석, Supabase
-- [방장봇](https://junhy96.github.io/Portfoliojunhy/uploads/works/bangjangbot.pdf): 툴 제작 · 카카오톡 봇 · 2026. 카카오톡 방에서 명령 한 줄로 메이플 정보 · 날씨 · 지하철 · 모임 일정을 답하고, 「봇아」 한마디에 AI가 도구를 골라 실제 데이터로 답하는 봇. 봇 PC부터 서버 · 운영툴까지 1인 개발 (영상 https://www.youtube.com/watch?v=YvJER0d76zw)
+- [방장봇](https://junhy96.github.io/Portfoliojunhy/uploads/works/bangjangbot.pdf): 툴 제작 · 카카오톡 봇 · 2026. 카카오톡 방에서 명령 한 줄로 메이플 정보 · 날씨 · 지하철 · 모임 일정을 답하고, 「봇아」 한마디에 AI가 도구를 골라 실제 데이터로 답하는 봇. 봇 PC부터 서버 · 운영툴까지 1인 개발 (영상 https://www.youtube.com/watch?v=U9rj0hD0ZFY, 메이플 길드 봇 영상 https://www.youtube.com/watch?v=YvJER0d76zw)
   - 카카오톡 길드 · 모임방 봇 · AI 대화 · 넥슨 Open API · OCR 톡게시판 리더
   - 만든 이유: 길드원이 캐릭터 정보 · 이벤트 · 결정석 가격을 보려면 게임 밖 사이트를 여러 곳 돌아야 했습니다. 모임방은 하루 수백 개 메시지 속에서 남은 자리와 빠진 사람을 놓쳤습니다. 「오늘 비 와?」, 「사당 막차 몇 시?」 같은 질문을 방에서 바로 하고 싶었습니다.
   - 의도: 새 앱을 깔게 하지 않고, 사람들이 이미 있는 카카오톡 방에서 바로 묻고 답을 받게 하려 했습니다. AI는 기본 꺼짐 · 켠 방에서만 · 한도 안에서 · 도구 값으로만 답하게 해 비용과 엉뚱한 답을 막고자 했습니다. 카카오톡 DB · 통신은 건드리지 않고, 참석 버튼은 절대 누르지 않으며, OCR 그림은 PC 밖으로 보내지 않는 것을 원칙으로 했습니다. 실행 환경이 바뀌어도 서버는 그대로 두도록 경계를 나눴습니다.

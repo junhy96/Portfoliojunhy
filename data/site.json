@@ -1113,10 +1113,10 @@
       "pdf": "uploads/works/bangjangbot.pdf",
       "pdfName": "방장봇_기능기획서_실행환경_OCR톡게시판리더.pdf",
       "pdfSize": "6030676",
-      "video": "https://www.youtube.com/watch?v=YvJER0d76zw",
+      "video": "https://www.youtube.com/watch?v=U9rj0hD0ZFY",
       "visible": true,
       "createdAt": "2026-12-06T09:00:00.000Z",
-      "updatedAt": "2026-12-06T13:00:00.000Z",
+      "updatedAt": "2026-12-06T15:10:00.000Z",
       "gallery": [
         {
           "src": "uploads/works/gallery/bang-1-arch.jpg",
@@ -1191,7 +1191,13 @@
           "side": true
         }
       ],
-      "sideTitle": "실제 방 · 결과 화면"
+      "sideTitle": "실제 방 · 결과 화면",
+      "extraLinks": [
+        {
+          "label": "메이플 길드 봇 영상",
+          "url": "https://www.youtube.com/watch?v=YvJER0d76zw"
+        }
+      ]
     },
     {
       "id": "w-beast-friends",
