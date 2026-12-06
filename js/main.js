@@ -1,9 +1,9 @@
-import { MorphStage, FallbackStage } from './morph.js?v=202612061552';
-import { PdfViewer } from './pdf-viewer.js?v=202612061552';
-import { renderSkillChart, renderToolBars } from './skills.js?v=202612061552';
-import { renderTimeline, timelineItems, careerTotal } from './timeline.js?v=202612061552';
-import { initWorks } from './works.js?v=202612061552';
-import { initAnalytics, cleanTag } from './analytics.js?v=202612061552';
+import { MorphStage, FallbackStage } from './morph.js?v=202612061602';
+import { PdfViewer } from './pdf-viewer.js?v=202612061602';
+import { renderSkillChart, renderToolBars } from './skills.js?v=202612061602';
+import { renderTimeline, timelineItems, careerTotal } from './timeline.js?v=202612061602';
+import { initWorks } from './works.js?v=202612061602';
+import { initAnalytics, cleanTag } from './analytics.js?v=202612061602';
 
 // 관리자 대시보드의 클릭 히트맵 미리보기용 (?embed): 기록·전환 버튼 없이 화면만
 const EMBED = new URLSearchParams(location.search).has('embed');
@@ -498,7 +498,7 @@ function forceDesktop(on) {
 }
 
 // 배포 직후 브라우저에 남은 예전 index.html이 새 main.js를 부르면 화면 일부가 비는 일이 있어 한 번 새로 고침
-const BUILD = '?v=202612061552';
+const BUILD = '?v=202612061602';
 function staleHtml() {
   const src = document.querySelector('script[src*="js/main.js"]')?.getAttribute('src') || '';
   const v = (src.match(/\?v=\w+/) || [''])[0];
@@ -743,6 +743,15 @@ async function boot() {
   deck.go(start, { animate: false });
   const wait = Math.max(0, SPLASH_MIN - (performance.now() - bootAt));
   setTimeout(() => requestAnimationFrame(() => document.body.classList.add('is-ready')), wait);
+
+  // 인쇄본 QR · 링크: ?w=작업id 로 들어오면 Works로 넘어가 그 작업 팝업을 바로 연다
+  const wid = new URLSearchParams(location.search).get('w');
+  const wi = wid && !EMBED ? projects.findIndex((p) => p.id === wid) : -1;
+  if (wi >= 0) setTimeout(() => {
+    const wp = $$('.panel').findIndex((p) => p.id === 'works');
+    if (wp >= 0) deck.go(wp, { animate: false });
+    viewer.open(projects[wi], $(`.work-card[data-index="${wi}"]`));
+  }, wait + 300);
 }
 
 boot();
