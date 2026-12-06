@@ -397,12 +397,15 @@ export class PdfViewer {
     if (this.doc) this._layout(true);
   }
 
-  /** 기본(100%) = 한 페이지가 화면 안에 통째로 들어오는 크기 */
+  /** 기본(100%) = 가로 슬라이드는 한 페이지가 화면 안에 통째로 들어오는 크기,
+   *  세로 문서(A4 등)는 통째로 넣으면 글자가 읽기 힘들 만큼 작아지므로 읽기 좋은 폭(최대 1000px)까지 넓히고 스크롤 */
   _baseWidth() {
     const cs = getComputedStyle(this.scroller);
     const w = this.scroller.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const h = this.scroller.clientHeight - parseFloat(cs.paddingTop) - 28;
-    return Math.max(200, Math.min(w, h / (this.ratio || 0.5625), 1800));
+    const fitPage = h / (this.ratio || 0.5625);
+    const base = this.ratio > 1 ? Math.max(fitPage, 1000) : fitPage;
+    return Math.max(200, Math.min(w, base, 1800));
   }
 
   _layout(rerender) {

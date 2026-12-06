@@ -962,6 +962,8 @@ html[data-theme="editorial"] .brand .brand-role { color: var(--pt-accent); opaci
 html[data-theme="editorial"] .works-grid .card-site { right: 6px; top: 6px; }
 .vbtn.site-link { color: #10200f; background: var(--pt-accent); border-color: var(--pt-accent); }
 .vbtn.site-link:hover { filter: brightness(1.08); }
+/* 웹 체험판 · 사이트 열기: 팝업에서 다른 버튼보다 크게 */
+.viewer-tools .vbtn.site-link, html[data-theme="editorial"] .viewer-tools .vbtn.site-link:not(.close) { height: 40px; padding: 0 20px; font-size: 16px; font-weight: 700; }
 .vbtn[hidden] { display: none; } /* 다운로드·사이트 열기 등: PDF·주소가 없으면 숨김 */
 /* 유튜브 쇼츠: 세로 틀 */
 .video-frame.is-shorts { width: auto; height: min(calc(var(--vh, 100vh) - 200px), 900px); max-width: 100%; aspect-ratio: 9 / 16; }
