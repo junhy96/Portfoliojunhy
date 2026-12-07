@@ -311,6 +311,11 @@ table.visits th.num { text-align: right; }
 .linkmaker-out { display: flex; gap: 8px; }
 .linkmaker-out input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--fg-2); }
 table.visits td.tag { color: var(--fg); font-weight: 600; }
+/* 최근 방문: 화면 크기 · 시간대 · 언어, 머문 시간 판단 (자동 검사 · 바로 닫음 · 막힘) */
+table.visits td .env { display: block; margin-top: 2px; font-size: 11px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.v-badge { margin-left: 6px; font-size: 11px; padding: 1px 7px; white-space: nowrap; vertical-align: 1px; }
+.v-badge.warn { color: #e6c06a; border-color: rgba(230, 192, 106, .45); }
+.v-badge.bad { color: #f08a82; border-color: rgba(208, 87, 79, .55); }
 @media (max-width: 900px) { .linkmaker-row { grid-template-columns: 1fr; } }
 
 /* 스킬 차트 편집기 */

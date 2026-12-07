@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="admin.css?v=202612061747" />
+  <link rel="stylesheet" href="admin.css?v=202612071609" />
 </head>
 <body>
   <!-- GitHub 연결 (로그인) -->
@@ -427,9 +427,13 @@
 
           <div class="card chart-card">
             <div class="chart-head"><h3>최근 방문</h3><p class="muted sm">최근 30건</p></div>
+            <div class="dwell-setup" id="stay-setup" hidden>
+              <p>첫 화면에 머문 시간, 사람인지 회사 보안 프로그램의 자동 검사인지, 유튜브 · PDF가 회사망에서 막혔는지를 보려면 Supabase에 칸을 두 개 더 만들어야 해요. <b>Supabase 대시보드 → SQL Editor → New query</b>에 아래 버튼으로 복사한 SQL을 붙여넣고 <b>Run</b>을 한 번 눌러주세요. 기존 기록은 그대로 남아요.</p>
+              <button class="btn sm" type="button" id="stay-sql-copy">SQL 복사</button>
+            </div>
             <div class="table-wrap">
               <table class="visits">
-                <thead><tr><th>시간</th><th>지원처</th><th>기기</th><th>유입</th><th>본 섹션</th><th>연 PDF (본 시간)</th><th class="num">클릭</th></tr></thead>
+                <thead><tr><th>시간</th><th>지원처</th><th>기기</th><th>유입</th><th>본 섹션</th><th>머문 시간</th><th>연 PDF (본 시간)</th><th class="num">클릭</th></tr></thead>
                 <tbody id="table-visits"></tbody>
               </table>
             </div>
@@ -566,10 +570,10 @@
   </dialog>
 
   <script src="../vendor/pdfjs/pdf.min.js"></script>
-  <script src="../js/icons.js?v=202612061747"></script>
-  <script src="../js/llms.js?v=202612061747"></script>
-  <script src="github.js?v=202612061747"></script>
-  <script src="admin.js?v=202612061747"></script>
-  <script src="stats.js?v=202612061747"></script>
+  <script src="../js/icons.js?v=202612071609"></script>
+  <script src="../js/llms.js?v=202612071609"></script>
+  <script src="github.js?v=202612071609"></script>
+  <script src="admin.js?v=202612071609"></script>
+  <script src="stats.js?v=202612071609"></script>
 </body>
 </html>

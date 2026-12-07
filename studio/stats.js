@@ -65,17 +65,20 @@
     setTimeout(() => ($('#stats-sql-copy').textContent = '복사'), 1500);
   });
 
-  $('#dwell-sql-copy')?.addEventListener('click', async (e) => {
-    const btn = e.currentTarget;
-    try {
-      const sql = await (await fetch(ROOT + 'supabase/analytics-dwell.sql', { cache: 'no-store' })).text();
-      await navigator.clipboard.writeText(sql);
-      btn.textContent = '복사됨';
-    } catch {
-      btn.textContent = '복사 실패 — supabase/analytics-dwell.sql 파일을 열어 복사해주세요';
-    }
-    setTimeout(() => (btn.textContent = 'SQL 복사'), 2500);
-  });
+  // 추가 칸을 만드는 SQL 복사 (체류 시간 · 머문 시간)
+  [['#dwell-sql-copy', 'analytics-dwell.sql'], ['#stay-sql-copy', 'analytics-visit.sql']].forEach(([sel, file]) =>
+    $(sel)?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      try {
+        const sql = await (await fetch(ROOT + 'supabase/' + file, { cache: 'no-store' })).text();
+        await navigator.clipboard.writeText(sql);
+        btn.textContent = '복사됨';
+      } catch {
+        btn.textContent = `복사 실패 — supabase/${file} 파일을 열어 복사해주세요`;
+      }
+      setTimeout(() => (btn.textContent = 'SQL 복사'), 2500);
+    })
+  );
 
   /* ---------------- Supabase 로그인 ---------------- */
   const base = () => cfg.url.replace(/\/+$/, '');
@@ -152,18 +155,26 @@
   });
 
   /* ---------------- 데이터 ---------------- */
-  // 체류 시간 칸(dur·page·pages)이 아직 없는 Supabase면 그 칸 없이 다시 받아옴
+  // 체류 시간 칸(dur·page·pages)이나 머문 시간 칸(act·auto)이 아직 없는 Supabase면 그 칸 없이 다시 받아옴
   let dwellReady = true;
+  let stayReady = true;
   async function fetchSince(since) {
     const cols = 'created_at,visitor,session,type,section,theme,x,y,target,device,referrer';
-    try {
-      const rows = await fetchRows(since, cols + ',dur,page,pages');
-      dwellReady = true;
-      return rows;
-    } catch (err) {
-      if (!/\(400\)/.test(err.message)) throw err;
-      dwellReady = false;
-      return fetchRows(since, cols);
+    const tries = [
+      [',vw,vh,tz,lang,dur,page,pages,act,auto', true, true],
+      [',vw,vh,tz,lang,dur,page,pages', true, false],
+      [',vw,vh,tz,lang', false, false],
+      ['', false, false],
+    ];
+    for (const [extra, dwell, stay] of tries) {
+      try {
+        const rows = await fetchRows(since, cols + extra);
+        dwellReady = dwell;
+        stayReady = stay;
+        return rows;
+      } catch (err) {
+        if (!/\(400\)/.test(err.message) || !extra) throw err;
+      }
     }
   }
   async function fetchRows(since, cols) {
@@ -197,10 +208,22 @@
       const session = 'demo-s' + s;
       const visitor = 'demo-v' + Math.floor(s * 0.8);
       const device = rnd() < 0.72 ? 'desktop' : rnd() < 0.8 ? 'mobile' : 'tablet';
-      const base = { visitor, session, device, theme: 'editorial', x: null, y: null, target: null, referrer: null, dur: null, page: null, pages: null };
+      const base = { visitor, session, device, theme: 'editorial', x: null, y: null, target: null, referrer: null, dur: null, page: null, pages: null, act: null, auto: null };
       let t = t0;
       const add = (o) => rows.push({ ...base, ...o, created_at: new Date((t += 2000 + rnd() * 20000)).toISOString() });
-      add({ type: 'view', section: 'hero', target: pick(tags), referrer: pick(refs) });
+      const screen = device === 'mobile' ? [390, 760] : device === 'tablet' ? [820, 1100] : [1920, 969];
+      // 예시: 몇몇은 회사 보안 프로그램이 링크를 자동으로 열어 본 방문 · 첫 화면만 보고 닫은 방문
+      if (s % 9 === 4) {
+        add({ type: 'view', section: 'hero', target: pick(tags), device: 'desktop', vw: 1280, vh: 720, tz: 'UTC', lang: 'en-US' });
+        add({ type: 'leave', section: 'hero', device: 'desktop', vw: 1280, vh: 720, dur: 2 + Math.floor(rnd() * 3), act: 0, auto: true });
+        continue;
+      }
+      add({ type: 'view', section: 'hero', target: pick(tags), referrer: pick(refs), vw: screen[0], vh: screen[1], tz: 'Asia/Seoul', lang: 'ko-KR' });
+      if (s % 9 === 7) {
+        add({ type: 'leave', section: 'hero', vw: screen[0], vh: screen[1], dur: 1 + Math.floor(rnd() * 3), act: 0 });
+        if (s % 2) add({ type: 'blocked', section: 'hero', target: 'youtube' });
+        continue;
+      }
       const depth = 1 + Math.floor(rnd() * 6);
       ['hero', 'about', 'timeline', 'skills', 'works', 'contact'].slice(0, depth).forEach((sec) => add({ type: 'section', section: sec }));
       for (let k = 0; k < 1 + Math.floor(rnd() * 3); k++) {
@@ -216,6 +239,7 @@
           add({ type: 'read', section: 'works', target: titles[ti], dur: Math.round(20 + rnd() * rnd() * 400), page: Math.ceil(pages * (0.2 + rnd() * 0.8)), pages });
         }
       }
+      add({ type: 'leave', vw: screen[0], vh: screen[1], dur: Math.round(10 + depth * 25 + rnd() * 200), act: 3 + depth * 4 + Math.floor(rnd() * 30) });
     }
     return rows.map((r) => ({ ...r, t: new Date(r.created_at) })).sort((a, b) => a.t - b.t);
   }
@@ -235,6 +259,7 @@
     if (demo) {
       show('body');
       dwellReady = true;
+      stayReady = true;
       all = await demoRows();
       $('#stats-who').textContent = '';
       render();
@@ -624,27 +649,60 @@
     const readTime = new Map(readsOf(cur).map((r) => [readKey(r.session, r.title), r.sec]));
     const bySession = new Map();
     cur.forEach((e) => {
-      if (!bySession.has(e.session)) bySession.set(e.session, { id: e.session, t: e.t, device: null, ref: null, tag: null, sections: [], pdfs: [], clicks: 0 });
+      if (!bySession.has(e.session)) bySession.set(e.session, { id: e.session, t: e.t, device: null, ref: null, tag: null, sections: [], pdfs: [], clicks: 0, left: false, dur: 0, act: 0, auto: false, blocked: [] });
       const s = bySession.get(e.session);
-      if (e.type === 'view') Object.assign(s, { t: e.t, device: e.device, ref: e.referrer, tag: e.target });
+      if (e.type === 'view') Object.assign(s, { t: e.t, device: e.device, ref: e.referrer, tag: e.target, vw: e.vw, vh: e.vh, tz: e.tz, lang: e.lang });
       if (e.type === 'section' && !s.sections.includes(e.section)) s.sections.push(e.section);
       if (e.type === 'pdf' && e.target && !s.pdfs.includes(e.target)) s.pdfs.push(e.target);
       if (e.type === 'click') s.clicks++;
+      if (e.type === 'leave') Object.assign(s, { left: true, dur: Math.max(s.dur, e.dur || 0), act: Math.max(s.act, e.act || 0) });
+      if (e.type === 'blocked' && e.target && !s.blocked.includes(e.target)) s.blocked.push(e.target);
+      if (e.auto) s.auto = true;
     });
+    // 머문 시간 기록이 처음 생긴 때: 그 뒤 방문인데 기록이 없으면 5초도 안 돼 강제로 끊긴 것 (보안 프로그램이 자주 이럼)
+    const stayFrom = stayReady ? all.find((e) => e.type === 'leave')?.t : null;
     const rows = [...bySession.values()].sort((a, b) => b.t - a.t).slice(0, 30);
     const tbody = $('#table-visits');
-    if (!rows.length) return tbody.replaceChildren(h('tr', {}, h('td', { colSpan: 7, className: 'muted', textContent: '아직 기록이 없어요' })));
+    $('#stay-setup').hidden = stayReady;
+    if (!rows.length) return tbody.replaceChildren(h('tr', {}, h('td', { colSpan: 8, className: 'muted', textContent: '아직 기록이 없어요' })));
     const label = Object.fromEntries(SECTIONS.map(([k, l]) => [k, l]));
     const dev = Object.fromEntries(DEVICES);
+    const BLOCKED = { youtube: '유튜브', pdf: 'PDF' };
+    const badge = (text, cls, tip) => h('span', { className: `badge v-badge ${cls}`, textContent: text, title: tip || '' });
+    // 화면 크기 · 시간대 · 언어: 한국 사람 브라우저와 다르면 눈에 띄게
+    const envText = (s) => [s.vw && s.vh ? `${s.vw}×${s.vh}` : '', s.tz && s.tz !== 'Asia/Seoul' ? s.tz : '', s.lang && !/^ko/i.test(s.lang) ? s.lang : ''].filter(Boolean).join(' · ');
+    const headlessSize = (s) => (s.vw === 1280 && s.vh === 720) || (s.vw === 800 && s.vh === 600);
+    const verdict = (s) => {
+      if (s.auto) return badge('자동 검사', 'warn', '자동화 브라우저로 열린 방문. 회사 메일 · 채용 시스템의 보안 프로그램이 링크를 미리 열어 본 것일 가능성이 커요');
+      const odd = headlessSize(s) || /^(UTC|Etc\/)/.test(s.tz || '');
+      if (s.left) {
+        if (!s.act && s.dur <= 3) return badge(odd ? '자동 검사 의심' : '바로 닫음', odd ? 'warn' : '', '3초 안에, 스크롤 · 마우스 조작 없이 닫힌 방문');
+        if (!s.act) return badge('조작 없음', '', '스크롤 · 마우스 · 키 조작이 한 번도 없었던 방문');
+        return null;
+      }
+      if (stayFrom && s.t >= stayFrom) return badge('5초 안에 끊김', 'warn', '머문 시간 기록 없이 끝난 방문. 보안 프로그램이 페이지를 열자마자 닫았거나, 회사망이 기록을 막았을 수 있어요');
+      if (odd) return badge('자동 검사 의심', 'warn', '자동화 브라우저에서 자주 보이는 화면 크기나 시간대예요');
+      return null;
+    };
+    const stayCell = (s) => {
+      const cell = h('td', {});
+      if (s.left) cell.append(h('span', { className: 'num', textContent: `${fmtDur(s.dur)} · ${s.act ? `조작 ${fmt(s.act)}회` : '조작 없음'}` }));
+      else cell.append(h('span', { className: 'muted', textContent: '—' }));
+      const v = verdict(s);
+      if (v) cell.append(v);
+      s.blocked.forEach((b) => cell.append(badge(`막힘: ${BLOCKED[b] || b}`, 'bad', `이 방문의 네트워크에서 ${BLOCKED[b] || b}이(가) 열리지 않았어요 (회사 보안망일 가능성)`)));
+      return cell;
+    };
     tbody.replaceChildren(
       ...rows.map((s) =>
         h(
           'tr', {},
           h('td', { className: 'num', textContent: `${s.t.getMonth() + 1}.${s.t.getDate()} ${pad(s.t.getHours())}:${pad(s.t.getMinutes())}` }),
           h('td', { className: s.tag ? 'tag' : '', textContent: s.tag || '—' }),
-          h('td', { textContent: dev[s.device] || '—' }),
+          h('td', { title: [s.vw && s.vh ? `화면 ${s.vw}×${s.vh}` : '', s.tz ? `시간대 ${s.tz}` : '', s.lang ? `언어 ${s.lang}` : ''].filter(Boolean).join(' · ') }, dev[s.device] || '—', envText(s) ? h('span', { className: 'env', textContent: envText(s) }) : ''),
           h('td', { textContent: s.ref || '직접 방문' }),
           h('td', { textContent: s.sections.map((k) => label[k] || k).join(' → ') || '—' }),
+          stayCell(s),
           h('td', { textContent: s.pdfs.map((t) => (readTime.get(readKey(s.id, t)) ? `${t} (${fmtDur(readTime.get(readKey(s.id, t)))})` : t)).join(', ') || '—' }),
           h('td', { className: 'num', textContent: fmt(s.clicks) })
         )

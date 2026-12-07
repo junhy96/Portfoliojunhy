@@ -7,4 +7,4 @@ alter table public.events add column if not exists dur   int check (dur between 
 alter table public.events add column if not exists page  int check (page between 0 and 5000);  -- 가장 뒤로 넘긴 쪽
 alter table public.events add column if not exists pages int check (pages between 0 and 5000); -- 전체 쪽
 alter table public.events drop constraint if exists events_type_check;
-alter table public.events add constraint events_type_check check (type in ('view', 'section', 'click', 'pdf', 'read'));
+alter table public.events add constraint events_type_check check (type in ('view', 'section', 'click', 'pdf', 'read', 'leave', 'blocked'));

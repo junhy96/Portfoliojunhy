@@ -30,8 +30,12 @@ create index if not exists events_created_at_idx on public.events (created_at);
 alter table public.events add column if not exists dur   int check (dur between 0 and 7200);
 alter table public.events add column if not exists page  int check (page between 0 and 5000);
 alter table public.events add column if not exists pages int check (pages between 0 and 5000);
+-- 첫 화면에 머문 시간 · 조작 횟수 · 자동화 브라우저 표시 (type 'leave'), 회사망에서 막힌 것 (type 'blocked')
+-- 예전에 이 파일을 실행했다면 supabase/analytics-visit.sql 만 한 번 더 실행하면 됩니다
+alter table public.events add column if not exists act  int check (act between 0 and 10000);
+alter table public.events add column if not exists auto boolean;
 alter table public.events drop constraint if exists events_type_check;
-alter table public.events add constraint events_type_check check (type in ('view', 'section', 'click', 'pdf', 'read'));
+alter table public.events add constraint events_type_check check (type in ('view', 'section', 'click', 'pdf', 'read', 'leave', 'blocked'));
 
 -- 통계를 볼 수 있는 관리자 이메일 목록
 create table if not exists public.admins (
