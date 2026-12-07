@@ -8,6 +8,33 @@ const WORKER = new URL('vendor/pdfjs/pdf.worker.min.js', document.baseURI).href;
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
 
 let pdfjsPromise;
+
+// 회사망에서 유튜브가 막혔는지: 썸네일 서버(i.ytimg.com)가 열리는지로 한 번만 확인
+// 막혔으면 영상 칸을 검은 상자로 두지 않고, 작업 대표 이미지 위에 안내와 YouTube 링크를 보여 줌
+let ytOk;
+const ytReachable = (id) =>
+  (ytOk ||= new Promise((res) => {
+    const img = new Image();
+    const t = setTimeout(() => res(false), 10000);
+    img.onload = () => (clearTimeout(t), res(true));
+    img.onerror = () => (clearTimeout(t), res(false));
+    img.src = `https://i.ytimg.com/vi/${id}/default.jpg`;
+  }));
+function ytFallback(iframe, id, poster) {
+  ytReachable(id).then((ok) => {
+    if (ok || !iframe.isConnected) return;
+    const note = Object.assign(document.createElement('div'), { className: 'video-blocked' });
+    if (poster) note.append(Object.assign(document.createElement('img'), { src: poster, alt: '' }));
+    const msg = document.createElement('div');
+    msg.append(
+      Object.assign(document.createElement('b'), { textContent: '영상을 불러오지 못했어요' }),
+      Object.assign(document.createElement('p'), { textContent: '회사망에서 유튜브가 막혀 있을 수 있어요. 휴대폰이나 다른 인터넷에서는 아래 링크로 볼 수 있어요.' }),
+      Object.assign(document.createElement('a'), { className: 'vbtn', href: `https://www.youtube.com/watch?v=${id}`, target: '_blank', rel: 'noopener', textContent: 'YouTube에서 보기 ↗' })
+    );
+    note.append(msg);
+    iframe.replaceWith(note);
+  });
+}
 function loadPdfJs() {
   if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
   pdfjsPromise ||= new Promise((resolve, reject) => {
@@ -282,6 +309,7 @@ export class PdfViewer {
       ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
       f2.append(ifr);
       frame.after(f2);
+      ytFallback(ifr, ex[1], null);
     }
     box.hidden = !this.gallery.length;
     $('viewer-video').scrollTop = 0; // 다른 카드에서 내려 둔 위치가 남지 않게
@@ -354,6 +382,7 @@ export class PdfViewer {
         f.allowFullscreen = true;
         f.referrerPolicy = 'strict-origin-when-cross-origin';
         frame.append(f);
+        ytFallback(f, yt, this.project.thumb || this.project.cover || null);
       }
     } else frame.replaceChildren();
   }
