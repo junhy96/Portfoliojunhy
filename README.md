@@ -119,7 +119,8 @@ python3 -m http.server 8000
 index.html, css/, js/       공개 사이트
   js/morph.js               WebGL 모핑 (노이즈 변위 + 모노톤 보정)
   js/pdf-viewer.js          전체화면 PDF 뷰어 (pdf.js)
-  js/analytics.js           접속 기록 (Supabase로 전송)
+  js/visits.js              접속 기록 (Supabase로 전송, 사이트 본체와 따로 뜸)
+  js/from-tag.js            지원처 꼬리표(?from=) 정리
   js/timeline.js            가로 타임라인 (연혁)
   js/skills.js              스킬 차트 (둥근 조각 + 말풍선)
   js/icons.js               스킬 아이콘 (툴 로고 + Lucide)

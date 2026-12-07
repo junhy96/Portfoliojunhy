@@ -155,13 +155,14 @@
   });
 
   /* ---------------- 데이터 ---------------- */
-  // 체류 시간 칸(dur·page·pages)이나 머문 시간 칸(act·auto)이 아직 없는 Supabase면 그 칸 없이 다시 받아옴
+  // 체류 시간 칸(dur·page·pages)이나 머문 시간 칸(act·auto·ready)이 아직 없는 Supabase면 그 칸 없이 다시 받아옴
   let dwellReady = true;
   let stayReady = true;
   async function fetchSince(since) {
     const cols = 'created_at,visitor,session,type,section,theme,x,y,target,device,referrer';
     const tries = [
-      [',vw,vh,tz,lang,dur,page,pages,act,auto', true, true],
+      [',vw,vh,tz,lang,dur,page,pages,act,auto,ready', true, true],
+      [',vw,vh,tz,lang,dur,page,pages,act,auto', true, false],
       [',vw,vh,tz,lang,dur,page,pages', true, false],
       [',vw,vh,tz,lang', false, false],
       ['', false, false],
@@ -208,19 +209,28 @@
       const session = 'demo-s' + s;
       const visitor = 'demo-v' + Math.floor(s * 0.8);
       const device = rnd() < 0.72 ? 'desktop' : rnd() < 0.8 ? 'mobile' : 'tablet';
-      const base = { visitor, session, device, theme: 'editorial', x: null, y: null, target: null, referrer: null, dur: null, page: null, pages: null, act: null, auto: null };
+      const base = { visitor, session, device, theme: 'editorial', x: null, y: null, target: null, referrer: null, dur: null, page: null, pages: null, act: null, auto: null, ready: null };
+      const readyMs = () => Math.round(2200 + rnd() * 900);
       let t = t0;
       const add = (o) => rows.push({ ...base, ...o, created_at: new Date((t += 2000 + rnd() * 20000)).toISOString() });
       const screen = device === 'mobile' ? [390, 760] : device === 'tablet' ? [820, 1100] : [1920, 969];
       // 예시: 몇몇은 회사 보안 프로그램이 링크를 자동으로 열어 본 방문 · 첫 화면만 보고 닫은 방문
       if (s % 9 === 4) {
         add({ type: 'view', section: 'hero', target: pick(tags), device: 'desktop', vw: 1280, vh: 720, tz: 'UTC', lang: 'en-US' });
-        add({ type: 'leave', section: 'hero', device: 'desktop', vw: 1280, vh: 720, dur: 2 + Math.floor(rnd() * 3), act: 0, auto: true });
+        add({ type: 'leave', section: 'hero', device: 'desktop', vw: 1280, vh: 720, dur: 3 + Math.floor(rnd() * 2), act: 0, auto: true, ready: readyMs() });
         continue;
       }
       add({ type: 'view', section: 'hero', target: pick(tags), referrer: pick(refs), vw: screen[0], vh: screen[1], tz: 'Asia/Seoul', lang: 'ko-KR' });
+      // 예시: 열리는 화면(LOADING)에서 멈춘 방문 (사이트 파일이 회사망에서 막힘)
+      if (s % 23 === 11) {
+        t = now - (s / 23) * 1.4 * DAY; // 최근 방문 표에 보이게 최근 시각으로
+        rows[rows.length - 1].created_at = new Date(t).toISOString();
+        add({ type: 'blocked', section: 'hero', target: 'file:main.js' });
+        add({ type: 'leave', section: 'hero', vw: screen[0], vh: screen[1], dur: 12 + Math.floor(rnd() * 20), act: 2 + Math.floor(rnd() * 4) });
+        continue;
+      }
       if (s % 9 === 7) {
-        add({ type: 'leave', section: 'hero', vw: screen[0], vh: screen[1], dur: 1 + Math.floor(rnd() * 3), act: 0 });
+        add({ type: 'leave', section: 'hero', vw: screen[0], vh: screen[1], dur: 1 + Math.floor(rnd() * 3), act: 0, ready: s % 2 ? readyMs() : null });
         if (s % 2) add({ type: 'blocked', section: 'hero', target: 'youtube' });
         continue;
       }
@@ -239,7 +249,7 @@
           add({ type: 'read', section: 'works', target: titles[ti], dur: Math.round(20 + rnd() * rnd() * 400), page: Math.ceil(pages * (0.2 + rnd() * 0.8)), pages });
         }
       }
-      add({ type: 'leave', vw: screen[0], vh: screen[1], dur: Math.round(10 + depth * 25 + rnd() * 200), act: 3 + depth * 4 + Math.floor(rnd() * 30) });
+      add({ type: 'leave', vw: screen[0], vh: screen[1], dur: Math.round(10 + depth * 25 + rnd() * 200), act: 3 + depth * 4 + Math.floor(rnd() * 30), ready: s % 17 === 5 ? Math.round(8000 + rnd() * 5000) : readyMs() });
     }
     return rows.map((r) => ({ ...r, t: new Date(r.created_at) })).sort((a, b) => a.t - b.t);
   }
@@ -649,31 +659,42 @@
     const readTime = new Map(readsOf(cur).map((r) => [readKey(r.session, r.title), r.sec]));
     const bySession = new Map();
     cur.forEach((e) => {
-      if (!bySession.has(e.session)) bySession.set(e.session, { id: e.session, t: e.t, device: null, ref: null, tag: null, sections: [], pdfs: [], clicks: 0, left: false, dur: 0, act: 0, auto: false, blocked: [] });
+      if (!bySession.has(e.session)) bySession.set(e.session, { id: e.session, t: e.t, device: null, ref: null, tag: null, sections: [], pdfs: [], clicks: 0, left: false, dur: 0, act: 0, auto: false, ready: null, blocked: [] });
       const s = bySession.get(e.session);
       if (e.type === 'view') Object.assign(s, { t: e.t, device: e.device, ref: e.referrer, tag: e.target, vw: e.vw, vh: e.vh, tz: e.tz, lang: e.lang });
       if (e.type === 'section' && !s.sections.includes(e.section)) s.sections.push(e.section);
       if (e.type === 'pdf' && e.target && !s.pdfs.includes(e.target)) s.pdfs.push(e.target);
       if (e.type === 'click') s.clicks++;
-      if (e.type === 'leave') Object.assign(s, { left: true, dur: Math.max(s.dur, e.dur || 0), act: Math.max(s.act, e.act || 0) });
+      if (e.type === 'leave') Object.assign(s, { left: true, dur: Math.max(s.dur, e.dur || 0), act: Math.max(s.act, e.act || 0), ready: e.ready != null ? Math.min(s.ready ?? Infinity, e.ready) : s.ready });
       if (e.type === 'blocked' && e.target && !s.blocked.includes(e.target)) s.blocked.push(e.target);
       if (e.auto) s.auto = true;
     });
     // 머문 시간 기록이 처음 생긴 때: 그 뒤 방문인데 기록이 없으면 5초도 안 돼 강제로 끊긴 것 (보안 프로그램이 자주 이럼)
     const stayFrom = stayReady ? all.find((e) => e.type === 'leave')?.t : null;
+    // 첫 화면이 뜬 시각(ready) 기록이 처음 생긴 때: 그 뒤 방문인데 끝내 안 떴으면 열리는 화면(LOADING)에서 멈춘 것
+    const readyFrom = stayReady ? all.find((e) => e.type === 'leave' && e.ready != null)?.t : null;
     const rows = [...bySession.values()].sort((a, b) => b.t - a.t).slice(0, 30);
     const tbody = $('#table-visits');
     $('#stay-setup').hidden = stayReady;
     if (!rows.length) return tbody.replaceChildren(h('tr', {}, h('td', { colSpan: 8, className: 'muted', textContent: '아직 기록이 없어요' })));
     const label = Object.fromEntries(SECTIONS.map(([k, l]) => [k, l]));
     const dev = Object.fromEntries(DEVICES);
-    const BLOCKED = { youtube: '유튜브', pdf: 'PDF' };
+    const BLOCKED = { youtube: '유튜브', pdf: 'PDF', 'hero-photo': '첫 화면 사진' };
     const badge = (text, cls, tip) => h('span', { className: `badge v-badge ${cls}`, textContent: text, title: tip || '' });
     // 화면 크기 · 시간대 · 언어: 한국 사람 브라우저와 다르면 눈에 띄게
     const envText = (s) => [s.vw && s.vh ? `${s.vw}×${s.vh}` : '', s.tz && s.tz !== 'Asia/Seoul' ? s.tz : '', s.lang && !/^ko/i.test(s.lang) ? s.lang : ''].filter(Boolean).join(' · ');
     const headlessSize = (s) => (s.vw === 1280 && s.vh === 720) || (s.vw === 800 && s.vh === 600);
     const verdict = (s) => {
-      if (s.auto) return badge('자동 검사', 'warn', '자동화 브라우저로 열린 방문. 회사 메일 · 채용 시스템의 보안 프로그램이 링크를 미리 열어 본 것일 가능성이 커요');
+      const auto = s.auto ? badge('자동 검사', 'warn', '자동화 브라우저로 열린 방문. 회사 메일 · 채용 시스템의 보안 프로그램이 링크를 미리 열어 본 것일 가능성이 커요') : null;
+      // 첫 화면이 끝내 안 뜬 방문: 열리는 화면(LOADING)에서 멈췄거나, 뜨기 전에 닫음
+      if (readyFrom && s.t >= readyFrom && s.left && s.ready == null) {
+        const load = s.dur >= 8
+          ? badge('LOADING에서 멈춤', 'bad', `열리는 화면이 끝나지 않은 채 ${fmtDur(s.dur)} 있다가 나간 방문이에요. 사이트 파일이 회사망에서 막혔거나 오류가 났을 수 있어요 (옆의 막힘 · 오류 표시 참고)`)
+          : badge('열리는 중 닫음', 'warn', '열리는 화면(LOADING)이 끝나기 전에, 첫 화면을 보기 전에 닫힌 방문이에요');
+        return auto ? [auto, load] : load;
+      }
+      if (auto) return auto;
+      if (s.ready > 6000) return badge(`열리는 데 ${fmtDur(s.ready / 1000)}`, 'warn', '페이지를 연 뒤 첫 화면이 뜨기까지 걸린 시간이에요 (보통 2~3초). 회사망이 느리거나 일부 파일이 늦게 받아진 것일 수 있어요');
       const odd = headlessSize(s) || /^(UTC|Etc\/)/.test(s.tz || '');
       if (s.left) {
         if (!s.act && s.dur <= 3) return badge(odd ? '자동 검사 의심' : '바로 닫음', odd ? 'warn' : '', '3초 안에, 스크롤 · 마우스 조작 없이 닫힌 방문');
@@ -684,13 +705,25 @@
       if (odd) return badge('자동 검사 의심', 'warn', '자동화 브라우저에서 자주 보이는 화면 크기나 시간대예요');
       return null;
     };
+    // 막힘 · 오류 표시 (visits.js의 blocked 행)
+    const issueBadge = (b) => {
+      if (b === 'hero-text') return badge('첫 화면 글 안 뜸', 'bad', '첫 화면이 뜬 뒤에도 이름 · 소개 글이 비어 있었어요');
+      if (b.startsWith('file:')) {
+        const file = b.slice(5);
+        // 알아보기 쉬운 이름 (글꼴은 막혀도 기본 글꼴로 보이니 주의 정도)
+        const [, name, cls] = [[/^pretendard/i, '글꼴(Pretendard)', 'warn'], [/^css2$/, '글꼴(Inter Tight)', 'warn'], [/^main\.js$/, '사이트 본체', 'bad']].find(([re]) => re.test(file)) || [0, file || '파일', 'bad'];
+        return badge(`막힘: ${name}`, cls, `사이트 파일 ${file}을(를) 받지 못했어요. 회사망이나 차단 프로그램이 막았을 수 있어요`);
+      }
+      if (b.startsWith('error:')) return badge('스크립트 오류', 'bad', b.slice(6));
+      const name = BLOCKED[b] || b;
+      return badge(`막힘: ${name}`, 'bad', `이 방문의 네트워크에서 ${name}이(가) 열리지 않았어요 (회사 보안망일 가능성)`);
+    };
     const stayCell = (s) => {
       const cell = h('td', {});
-      if (s.left) cell.append(h('span', { className: 'num', textContent: `${fmtDur(s.dur)} · ${s.act ? `조작 ${fmt(s.act)}회` : '조작 없음'}` }));
+      if (s.left) cell.append(h('span', { className: 'num', textContent: `${fmtDur(s.dur)} · ${s.act ? `조작 ${fmt(s.act)}회` : '조작 없음'}`, title: s.ready != null ? `첫 화면까지 ${(s.ready / 1000).toFixed(1)}초` : '' }));
       else cell.append(h('span', { className: 'muted', textContent: '—' }));
-      const v = verdict(s);
-      if (v) cell.append(v);
-      s.blocked.forEach((b) => cell.append(badge(`막힘: ${BLOCKED[b] || b}`, 'bad', `이 방문의 네트워크에서 ${BLOCKED[b] || b}이(가) 열리지 않았어요 (회사 보안망일 가능성)`)));
+      [verdict(s)].flat().forEach((v) => v && cell.append(v));
+      s.blocked.forEach((b) => cell.append(issueBadge(b)));
       return cell;
     };
     tbody.replaceChildren(

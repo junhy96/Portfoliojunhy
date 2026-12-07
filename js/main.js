@@ -1,9 +1,9 @@
-import { MorphStage, FallbackStage } from './morph.js?v=202612071609';
-import { PdfViewer } from './pdf-viewer.js?v=202612071609';
-import { renderSkillChart, renderToolBars } from './skills.js?v=202612071609';
-import { renderTimeline, timelineItems, careerTotal } from './timeline.js?v=202612071609';
-import { initWorks } from './works.js?v=202612071609';
-import { initAnalytics, cleanTag } from './analytics.js?v=202612071609';
+import { MorphStage, FallbackStage } from './morph.js?v=202612071626';
+import { PdfViewer } from './pdf-viewer.js?v=202612071626';
+import { renderSkillChart, renderToolBars } from './skills.js?v=202612071626';
+import { renderTimeline, timelineItems, careerTotal } from './timeline.js?v=202612071626';
+import { initWorks } from './works.js?v=202612071626';
+import { cleanTag } from './from-tag.js?v=202612071626';
 
 // 관리자 대시보드의 클릭 히트맵 미리보기용 (?embed): 기록·전환 버튼 없이 화면만
 const EMBED = new URLSearchParams(location.search).has('embed');
@@ -428,7 +428,7 @@ class Deck {
 
 /**
  * 지원처별 링크: 주소의 ?from=꼬리표가 관리자에서 만든 링크와 같으면, 그 링크에서 끈 기획서·경력을 빼고 보여 줌
- * (꼬리표가 없거나 모르는 꼬리표면 전부 보여 줌. 통계 꼬리표는 analytics.js가 따로 남김)
+ * (꼬리표가 없거나 모르는 꼬리표면 전부 보여 줌. 통계 꼬리표는 visits.js가 따로 남김)
  */
 /** 링크 프리셋의 작업물: show = 전체에선 비공개지만 이 링크에서만 보일 것, order = 이 링크에서의 순서 */
 function presetWorks(data, preset, hideW) {
@@ -498,7 +498,7 @@ function forceDesktop(on) {
 }
 
 // 배포 직후 브라우저에 남은 예전 index.html이 새 main.js를 부르면 화면 일부가 비는 일이 있어 한 번 새로 고침
-const BUILD = '?v=202612071609';
+const BUILD = '?v=202612071626';
 function staleHtml() {
   const src = document.querySelector('script[src*="js/main.js"]')?.getAttribute('src') || '';
   const v = (src.match(/\?v=\w+/) || [''])[0];
@@ -739,10 +739,6 @@ async function boot() {
   if (!EMBED && location.hash) history.replaceState(null, '', location.pathname + location.search);
   state.section = $$('.panel')[start].dataset.key;
   await Promise.race([stage.load ? stage.load(sectionImage(state.section).src) : Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]);
-  // 회사망에서 유튜브 · PDF가 막혔는지 한 번 확인할 주소 (이 링크에서 보이는 첫 작업 기준)
-  const probeYt = projects.find((p) => p._yt)?._yt;
-  const probePdf = projects.find((p) => p.pdf)?.pdf;
-  initAnalytics(settings.analytics, { yt: ytThumb(probeYt, 'default'), pdf: probePdf ? new URL(probePdf, document.baseURI).href : null });
   deck.go(start, { animate: false });
   const wait = Math.max(0, SPLASH_MIN - (performance.now() - bootAt));
   setTimeout(() => requestAnimationFrame(() => document.body.classList.add('is-ready')), wait);

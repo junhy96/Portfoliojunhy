@@ -1,35 +1,14 @@
 /**
- * 접속 기록 (Supabase)
+ * 방문 기록 (Supabase)
  * - 방문, 본 섹션, 클릭 위치(화면 비율), 연 PDF를 모아서 5초마다 한 번에 보냄
  * - 이름·IP 같은 개인정보는 보내지 않음. 브라우저마다 무작위 ID만 사용
  * - 관리자 본인 브라우저, 추적 거부(Do Not Track) 설정, 관리자 미리보기(?embed)는 기록하지 않음
+ * - 사이트 본체(main.js)와 따로 뜸: 이 파일이 막혀도 사이트는 열리고, 본체가 열리는 화면에서 멈춰도 기록은 남음
  */
+import { sourceTag } from './from-tag.js?v=202612071626';
+
 const COLUMNS = ['visitor', 'session', 'type', 'section', 'theme', 'x', 'y', 'target', 'device', 'vw', 'vh', 'referrer', 'lang', 'tz'];
 const MAX_CLICKS = 300;
-const TAG_KEY = 'pf-from';
-
-/**
- * 지원처 꼬리표: 주소의 ?from=nexon (또는 utm_source)
- * 한 번 꼬리표 링크로 들어온 브라우저는 나중에 그냥 들어와도 같은 지원처로 집계
- */
-export function cleanTag(raw) {
-  return String(raw || '')
-    .trim()
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}_-]+/gu, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 40);
-}
-function sourceTag() {
-  const q = new URLSearchParams(location.search);
-  const now = cleanTag(q.get('from') || q.get('utm_source'));
-  try {
-    if (now) localStorage.setItem(TAG_KEY, now);
-    return now || localStorage.getItem(TAG_KEY) || null;
-  } catch {
-    return now || null;
-  }
-}
 
 function randomId() {
   return crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
@@ -146,14 +125,20 @@ export function initAnalytics(cfg, probe = {}) {
 }
 
 /**
- * 머문 시간 · 조작 · 일부 차단 (type 'leave', 'blocked')
- * 첫 화면만 보고 나간 방문이 사람인지, 회사 보안 프로그램이 링크를 자동으로 열어 본 것인지 가리려고 씀
- * - leave: 화면이 보인 동안의 초(dur), 스크롤 · 마우스 · 키 조작 횟수(act, 0.5초에 한 번까지만 셈), 자동화 브라우저 표시(auto)
- *   5초 · 30초 뒤, 그리고 탭을 가리거나 떠날 때마다 그때까지의 누적값을 보냄 (관리자 화면은 가장 큰 값을 씀)
- * - blocked: 유튜브 썸네일과 PDF 파일이 회사망에서 열리는지 방문마다 한 번 확인해, 막힌 것만 보냄
- * - Supabase에 칸(act · auto)이 아직 없으면 조용히 그만둠 (다른 기록에는 영향 없음)
+ * 머문 시간 · 조작 · 열림 · 일부 차단 (type 'leave', 'blocked')
+ * 첫 화면만 보고 나간 방문이 사람인지, 회사 보안 프로그램이 링크를 자동으로 열어 본 것인지,
+ * 사이트가 열리는 화면(LOADING)에서 멈추지 않았는지 가리려고 씀
+ * - leave: 화면이 보인 동안의 초(dur), 스크롤 · 마우스 · 키 조작 횟수(act, 0.5초에 한 번까지만 셈), 자동화 브라우저 표시(auto),
+ *   열리는 화면이 끝나고 첫 화면이 뜬 시각(ready, 페이지를 연 뒤 ms. 아직 안 떴으면 비움)
+ *   5초 · 15초 · 30초 뒤, 그리고 탭을 가리거나 떠날 때마다 그때까지의 누적값을 보냄 (관리자 화면은 가장 큰 값을 씀)
+ * - blocked: 열리지 않은 것 (target)
+ *   youtube · pdf: 유튜브 썸네일과 첫 기획서 PDF가 회사망에서 열리는지 방문마다 한 번 확인
+ *   hero-photo · hero-text: 첫 화면이 뜬 뒤 사진 · 이름과 소개 글이 실제로 보이는지
+ *   file:파일 이름 · error:오류 내용: 사이트 파일이 안 받아졌거나 스크립트 오류가 난 것 (index.html 머리의 수집기가 모아 둠)
+ * - Supabase에 칸(act · auto · ready)이 아직 없으면 조용히 그만둠 (다른 기록에는 영향 없음)
  */
-const STAY_COLUMNS = [...COLUMNS, 'dur', 'act', 'auto'];
+const STAY_COLUMNS = [...COLUMNS, 'dur', 'act', 'auto', 'ready'];
+const MAX_ISSUES = 8;
 function trackStay(cfg, endpoint, base, probe) {
   let off = false;
   const auto = navigator.webdriver === true;
@@ -175,6 +160,42 @@ function trackStay(cfg, endpoint, base, probe) {
     return Object.fromEntries(STAY_COLUMNS.map((c) => [c, full[c] ?? null]));
   };
 
+  // 막힌 것 · 오류: 같은 것은 한 번만, 방문마다 몇 개까지만
+  const issues = new Set();
+  const issue = (what) => {
+    what = String(what || '').slice(0, 120);
+    if (!what || issues.has(what) || issues.size >= MAX_ISSUES) return;
+    issues.add(what);
+    post([row({ type: 'blocked', target: what })]);
+  };
+  const early = () => (window.__pfErr || []).splice(0).forEach(issue);
+
+  // 열리는 화면이 끝나고 첫 화면이 뜬 때 (main.js가 body에 is-ready를 붙임)
+  let ready = null;
+  const isReady = () => document.body.classList.contains('is-ready');
+  const onReady = () => {
+    if (ready != null || !isReady()) return;
+    ready = Math.min(600000, Math.round(performance.now()));
+    readyObs.disconnect();
+    // 첫 화면이 실제로 보이는지: 이름 · 소개 글이 채워졌는지, 사진이 받아지는지
+    setTimeout(() => {
+      const hero = document.getElementById('home');
+      const name = hero?.querySelector('.ed-name')?.textContent.trim();
+      const intro = hero?.querySelector('.ed-intro')?.textContent.trim();
+      if (!name || !intro) issue('hero-text');
+      if (probe.hero) {
+        const img = new Image();
+        const t = setTimeout(() => issue('hero-photo'), 8000);
+        img.onload = () => clearTimeout(t);
+        img.onerror = () => (clearTimeout(t), issue('hero-photo'));
+        img.src = probe.hero;
+      }
+    }, 1500);
+  };
+  const readyObs = new MutationObserver(onReady);
+  readyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  onReady();
+
   let sec = 0;
   let act = 0;
   let last = 0;
@@ -188,12 +209,14 @@ function trackStay(cfg, endpoint, base, probe) {
   };
   ['pointermove', 'pointerdown', 'wheel', 'scroll', 'keydown', 'touchstart'].forEach((t) => addEventListener(t, bump, { capture: true, passive: true }));
   const emit = () => {
-    const key = sec + ':' + act;
+    early();
+    const key = sec + ':' + act + ':' + ready;
     if (key === sent) return;
     sent = key;
-    post([row({ type: 'leave', dur: Math.min(sec, 7200), act })]);
+    post([row({ type: 'leave', dur: Math.min(sec, 7200), act, ready })]);
   };
   setTimeout(emit, 5000);
+  setTimeout(emit, 15000);
   setTimeout(emit, 30000);
   addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && emit());
   addEventListener('pagehide', emit);
@@ -230,7 +253,7 @@ function trackStay(cfg, endpoint, base, probe) {
       } catch {}
       if (!ok) blocked.push('pdf');
     }
-    if (blocked.length) post(blocked.map((what) => row({ type: 'blocked', target: what })));
+    blocked.forEach(issue);
   }, 4000);
 }
 
@@ -308,3 +331,31 @@ function trackReading(viewer, cfg, endpoint, base) {
   addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && emit());
   addEventListener('pagehide', emit);
 }
+
+/* ------------------------------------------------------------------ */
+/* 시작: 사이트 본체(main.js)를 기다리지 않고 설정을 따로 받아 바로 기록   */
+/* ------------------------------------------------------------------ */
+const ytId = (url) => (String(url || '').match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([\w-]{11})/) || [])[1] || '';
+async function start() {
+  // 다른 사이트 안에 띄워졌으면 기록하지 않음 (index.html 머리에서 is-framed를 붙임)
+  if (document.documentElement.classList.contains('is-framed')) return;
+  let data;
+  try {
+    const res = await fetch('data/site.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    data = await res.json();
+  } catch {
+    return;
+  }
+  const projects = (data.projects || []).filter((p) => p.visible !== false);
+  const yt = projects.map((p) => ytId(p.video)).find(Boolean);
+  const pdf = projects.find((p) => p.pdf)?.pdf;
+  const hero = data.settings?.images?.hero?.src;
+  const abs = (u) => (u ? new URL(u, document.baseURI).href : null);
+  initAnalytics(data.settings?.analytics, {
+    yt: yt ? `https://i.ytimg.com/vi/${yt}/default.jpg` : null,
+    pdf: abs(pdf),
+    hero: abs(hero),
+  });
+}
+start();

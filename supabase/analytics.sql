@@ -34,6 +34,7 @@ alter table public.events add column if not exists pages int check (pages betwee
 -- 예전에 이 파일을 실행했다면 supabase/analytics-visit.sql 만 한 번 더 실행하면 됩니다
 alter table public.events add column if not exists act  int check (act between 0 and 10000);
 alter table public.events add column if not exists auto boolean;
+alter table public.events add column if not exists ready int check (ready between 0 and 600000);
 alter table public.events drop constraint if exists events_type_check;
 alter table public.events add constraint events_type_check check (type in ('view', 'section', 'click', 'pdf', 'read', 'leave', 'blocked'));
 
