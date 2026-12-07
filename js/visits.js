@@ -5,7 +5,7 @@
  * - 관리자 본인 브라우저, 추적 거부(Do Not Track) 설정, 관리자 미리보기(?embed)는 기록하지 않음
  * - 사이트 본체(main.js)와 따로 뜸: 이 파일이 막혀도 사이트는 열리고, 본체가 열리는 화면에서 멈춰도 기록은 남음
  */
-import { sourceTag } from './from-tag.js?v=202612071632';
+import { sourceTag } from './from-tag.js?v=202612071650';
 
 const COLUMNS = ['visitor', 'session', 'type', 'section', 'theme', 'x', 'y', 'target', 'device', 'vw', 'vh', 'referrer', 'lang', 'tz'];
 const MAX_CLICKS = 300;

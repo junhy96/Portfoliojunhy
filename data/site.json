@@ -313,8 +313,7 @@
             "w-odin-detect",
             "w-lostark-giyen",
             "w-dressroom",
-            "w-beast-friends",
-            "w-assetsorter"
+            "w-beast-friends"
           ],
           "timeline": []
         },
@@ -334,6 +333,7 @@
           "w-bangjangbot",
           "w-studio",
           "w-stellar-belial",
+          "w-assetsorter",
           "w-part-break",
           "w-lies-of-p-chapter"
         ]
@@ -342,9 +342,7 @@
         "name": "newb",
         "tag": "newb",
         "hide": {
-          "works": [
-            "w-assetsorter"
-          ],
+          "works": [],
           "timeline": [
             "t9pm4zcs4",
             "tuc2jvtb8"
@@ -358,9 +356,7 @@
         "name": "원티드",
         "tag": "wanted",
         "hide": {
-          "works": [
-            "w-assetsorter"
-          ],
+          "works": [],
           "timeline": []
         },
         "site": {
@@ -421,8 +417,7 @@
             "w-arachne",
             "w-lies-of-p-chapter",
             "w-steampunk-boss",
-            "w-odin-detect",
-            "w-assetsorter"
+            "w-odin-detect"
           ],
           "timeline": [
             "t9pm4zcs4",
@@ -445,17 +440,11 @@
           "w-gamedesign-workbench",
           "w-midcore-rpg",
           "w-part-break",
-          "w-beast-friends",
           "w-stellar-belial",
-          "w-dressroom",
-          "w-lostark-giyen",
+          "w-assetsorter",
           "w-nameless-knights",
-          "w-arachne",
           "w-obung",
           "w-bangjangbot",
-          "w-lies-of-p-chapter",
-          "w-steampunk-boss",
-          "w-odin-detect",
           "w-studio"
         ]
       },
@@ -471,8 +460,7 @@
             "w-steampunk-boss",
             "w-nameless-knights",
             "w-lostark-giyen",
-            "w-dressroom",
-            "w-assetsorter"
+            "w-dressroom"
           ],
           "timeline": []
         },
@@ -488,20 +476,13 @@
         ],
         "order": [
           "w-stellar-belial",
+          "w-assetsorter",
           "w-gamedesign-workbench",
           "w-part-break",
           "w-lies-of-p-chapter",
           "w-odin-detect",
           "w-obung",
           "w-bangjangbot",
-          "w-beast-friends",
-          "w-arachne",
-          "w-browndust2",
-          "w-midcore-rpg",
-          "w-steampunk-boss",
-          "w-nameless-knights",
-          "w-lostark-giyen",
-          "w-dressroom",
           "w-studio"
         ]
       },
@@ -587,22 +568,11 @@
         },
         "order": [
           "w-stellar-belial",
+          "w-assetsorter",
           "w-gamedesign-workbench",
           "w-obung",
           "w-bangjangbot",
-          "w-assetsorter",
-          "w-studio",
-          "w-beast-friends",
-          "w-part-break",
-          "w-arachne",
-          "w-browndust2",
-          "w-lies-of-p-chapter",
-          "w-midcore-rpg",
-          "w-steampunk-boss",
-          "w-nameless-knights",
-          "w-odin-detect",
-          "w-lostark-giyen",
-          "w-dressroom"
+          "w-studio"
         ]
       },
       {
@@ -618,8 +588,7 @@
             "w-lostark-giyen",
             "w-dressroom",
             "w-studio",
-            "w-bangjangbot",
-            "w-assetsorter"
+            "w-bangjangbot"
           ],
           "timeline": [
             "t9pm4zcs4",
@@ -636,21 +605,13 @@
         "order": [
           "w-anton-raid",
           "w-stellar-belial",
+          "w-assetsorter",
           "w-arachne",
           "w-steampunk-boss",
           "w-part-break",
           "w-midcore-rpg",
           "w-lies-of-p-chapter",
-          "w-gamedesign-workbench",
-          "w-obung",
-          "w-bangjangbot",
-          "w-beast-friends",
-          "w-browndust2",
-          "w-nameless-knights",
-          "w-odin-detect",
-          "w-lostark-giyen",
-          "w-dressroom",
-          "w-studio"
+          "w-gamedesign-workbench"
         ],
         "show": [
           "w-anton-raid"
@@ -677,7 +638,7 @@
         "site": {
           "title": "AI 엔지니어 · 전현영 포트폴리오",
           "role": "AI 엔지니어 (AI 기반 제작 생산성 R&D)",
-          "intro": "네오플 던파 콘텐츠 기획팀 인턴을 거친 기획자이자 ,AX 개발 팀장까지\nAI 코딩 에이전트로 제작 도구를 직접 만들고, 숫자로 검증하고, 현업에 정착시켜 왔습니다.",
+          "intro": "네오플 던파 콘텐츠 기획팀 인턴을 거친 기획자이자, AX 개발 팀장까지\nAI 코딩 에이전트로 제작 도구를 직접 만들고, 숫자로 검증하고, 현업에 정착시켜 왔습니다.",
           "coverLetter": "〈현업 기획에서 시작했습니다〉\n네오플 던전앤파이터 콘텐츠 기획팀 인턴으로 던전과 몬스터를 기획하고, 사내 툴로 스크립트와 몬스터 AI까지 직접 만들었습니다. (인턴 기간 동안 진행한 기획 · 구현 과제로, 실제 게임 업데이트와는 무관합니다.) KOG에서는 그랜드체이스 클래식의 라이브 운영과 BM · 시스템 기획을 맡아 시즌 패스 구조를 판매 데이터로 분석해 개선했고, 레드닷 게임즈에서는 방치형 RPG 「짐승 친구들 키우기」의 시스템 기획을 총괄했습니다. 기획서가 실제 제작으로 넘어가는 과정에서 어디에 손이 많이 가는지를 현업에서 직접 겪었습니다.\n\n〈반복되는 일은 도구로 바꿔 왔습니다〉\nLLM이 대중화되기 전인 군 인사계원 시절, 엑셀 VBA를 독학해 휴가 자동 입력과 유인물 자동 출력을 만들어 30분 걸리던 업무를 1분으로 줄였습니다. MR라이프에서는 개발팀장으로 엑셀로 관리하던 DB를 MySQL 스키마와 C# .NET 입력 툴로 옮겼습니다. 스키마 초안과 서버 세팅, 툴 코드는 AI와 함께 만들었고, 무엇을 옮길지와 카카오맵 API로 데이터 무결성을 검증하는 기준은 제가 정했습니다. 팀원과 잦은 회의로 작업 과정을 함께 설계하며 사용성 문제를 찾아 고쳐, 팀이 실제로 쓰는 도구로 정착시켰습니다. 지금 알체라에서도 피지컬 AI 학습 데이터 업무의 반복 확인 작업을 AI로 줄이고 있습니다.\n\n〈AI로 만들고, 숫자로 검증합니다〉\n도트 에셋 팩을 정리하는 툴 「AssetSorter」는 시트를 프레임으로 자르고, 애니메이션을 겹치고, 판정 상자를 붙여 유니티로 내보냅니다. 자동 규칙을 바꿀 때마다 팩 9개를 전후로 비교했고, 유니티 6에서 불러 오류 0을 확인했습니다. 확률 검증 툴 「기획 워크벤치」는 AI가 만든 계산을 시뮬레이션과 마르코프 체인 정답으로 맞춰 보며 자동 테스트 156개로 지킵니다. 오픈채팅 모임 서비스 「오벙없」은 기획서를 먼저 쓰고 AI 에이전트가 구현하게 했으며, 대화 원문을 서버로 보내지 않는 규칙을 테스트로 고정했습니다. 카카오톡 봇 「방장봇」은 Claude API가 날씨 · 지하철 · 모임 목록 · 웹 검색 도구를 골라 쓰고, 도구가 준 값으로만 답하게 했습니다. 글자로 꺼낼 수 없는 톡게시판 참석자 명단은 OCR로 읽는데, 같은 그림을 두 엔진으로 읽어 글자가 똑같을 때만 빠른 OpenVINO(0.72초, ONNX는 2.79초)를 쓰게 했고, 서버 기능은 자동 테스트 264개로 확인합니다. 포트폴리오 운영툴은 무엇을 셀지부터 정해, 기획서별 체류 시간과 클릭으로 제 지원 결과를 점검합니다.\n다섯 작업 모두 코드는 AI가 썼고, 무엇을 만들지와 규칙, 검증 기준은 제가 정했습니다.\n\n〈AX팀에서 하고 싶은 일〉\n던전앤파이터의 도트 제작에서 시트 정리, 프레임 시간 조정, 판정 설정처럼 반복되는 작업을 현업과 함께 찾아, 작게 만들어 보고 숫자로 효과를 확인한 뒤 정착시키고 싶습니다. 유저 반응을 모으고 분석하는 일도 오벙없에서 대화를 정리했던 방식처럼 자동화해, 같은 사람과 시간으로 더 많은 콘텐츠를 만들 수 있게 돕겠습니다.",
           "keyColor": "#ffc600"
         },
@@ -685,24 +646,14 @@
           "w-anton-raid"
         ],
         "order": [
+          "w-stellar-belial",
           "w-assetsorter",
           "w-studio",
           "w-bangjangbot",
           "w-obung",
           "w-gamedesign-workbench",
           "w-anton-raid",
-          "w-arachne",
-          "w-stellar-belial",
-          "w-beast-friends",
-          "w-part-break",
-          "w-browndust2",
-          "w-lies-of-p-chapter",
-          "w-midcore-rpg",
-          "w-steampunk-boss",
-          "w-nameless-knights",
-          "w-odin-detect",
-          "w-lostark-giyen",
-          "w-dressroom"
+          "w-arachne"
         ]
       },
       {
@@ -734,12 +685,12 @@
           "careerTotal": true
         },
         "order": [
+          "w-stellar-belial",
+          "w-assetsorter",
           "w-bangjangbot",
           "w-obung",
           "w-studio",
-          "w-assetsorter",
           "w-gamedesign-workbench",
-          "w-stellar-belial",
           "w-nameless-knights"
         ]
       },
@@ -772,12 +723,12 @@
           "careerTotal": true
         },
         "order": [
+          "w-stellar-belial",
+          "w-assetsorter",
           "w-bangjangbot",
           "w-obung",
           "w-studio",
-          "w-assetsorter",
           "w-gamedesign-workbench",
-          "w-stellar-belial",
           "w-nameless-knights"
         ]
       }
@@ -858,6 +809,46 @@
       "video": "https://www.youtube.com/watch?v=nlwOW5K8PC4",
       "why": "실무에서는 자체 개발 언어와 툴로만 작업해, 상용 엔진의 구조와 사용법을 제대로 알고 싶었습니다.\n3D 액션 게임의 전투 호흡을 문서가 아니라 직접 만들면서 겪어 보고 싶었습니다.",
       "intent": "원작 보스를 언리얼 엔진 5로 옮기면서 C++ 전투 시스템, 타격 판정, 비헤이비어 트리를 직접 익히려 했습니다.\n한 번의 보스전에 세 가지 경험(학습 → 압박 → 가짜 클리어 후 폭주)을 담아, 전투 호흡을 처음부터 설계해 보는 것이 목표였습니다.\n모르는 구현은 Claude Code를 선생님 삼아, 답을 받아 붙이기보다 왜 이렇게 만드는지부터 이해하고 넘어가고자 했습니다."
+    },
+    {
+      "id": "w-assetsorter",
+      "title": "AssetSorter (에셋 정리 도우미)",
+      "subtitle": "도트 에셋 정리 · 애니메이션 겹치기 · 판정 편집 · 유니티 내보내기 툴",
+      "category": "로컬 웹 툴",
+      "year": "2026",
+      "docType": "툴 제작",
+      "tags": [
+        "에셋 파이프라인",
+        "스프라이트 애니메이션",
+        "유니티 내보내기"
+      ],
+      "summary": "itch.io 도트 에셋 팩을 통째로 넣으면 종류를 나누고 시트를 프레임으로 자르며, 여러 애니메이션을 겹치고 판정·이벤트를 붙여 유니티로 바로 내보내는 툴",
+      "description": "팩 종류와 칸 크기를 자동으로 판단하고, 틈 없이 붙은 프레임 시트도 이름 짝과 모양·색이 닮았는지 보고 나눕니다.\n겹치기 타임라인으로 줄(레이어)마다 애니메이션을 넣어 새 애니메이션을 만듭니다. 빈 시간, 프레임별 넣기 체크, 크기·좌표 조절을 할 수 있습니다.\n공격·피격 판정 상자를 자동으로 만들고 끌어서 고칩니다. 프레임 이벤트(타격·효과·소리), 어니언 스킨, Ctrl+Z 되돌리기도 있습니다.\n유니티용 .png·.meta·.anim·.controller·.prefab을 만들고, 시트 + JSON 한 양식으로 내보내 다른 겹치기에 다시 넣을 수 있습니다.\n검증: 유니티 6에서 기본 .anim 내보내기를 불러 오류 0, 유니티가 직접 만든 .anim과 내용이 같았습니다. 자동 규칙을 바꿀 때마다 팩 9개를 전후로 비교했고(바뀐 팩 2개, 나머지 7개 그대로), 겹친 결과를 다시 넣었을 때 판정 상자 좌표가 원래 줄들과 같았습니다.\nAI 활용과 내 판단: Claude Code로 1인 개발했습니다(2026-12-04~05). 코드는 AI가 쓰고, 기능 요구·보안 규칙·검증 기준은 제가 정했습니다. 첫 자동 나누기 규칙이 기차 한 칸, 스크롤바까지 잘못 자르는 것을 직접 찾아 규칙을 고치게 했고, 받은 팩 그림은 AI 서비스에 올리지 않고 숫자로만 확인했습니다.",
+      "why": "도트 에셋 팩은 파일이 수천 개라(키보드 팩 3,620개, UI 팩 약 4,600장) 시트를 칸으로 자르고, 프레임 시간을 맞추고, 엔진에 넣는 일을 손으로 반복해야 했습니다.\n몸·무기·이펙트를 따로 받은 애니메이션을 겹쳐 보고 판정 상자를 붙일 도구도 없었습니다.",
+      "intent": "원본은 건드리지 않고, 팩을 넣으면 바로 보고 재생하고 내보내게 하고자 했습니다.\n2D 도트 액션 게임 제작 경험을 바탕으로 줄마다 겹치기, 시간이 길면 긴 칸, 프레임별 판정·이벤트 같은 작업 방식을 직접 설계했습니다.\n자동으로 정하되 사람이 고칠 수 있게 하고, 고친 것은 기억해 같은 모양 파일에 함께 적용하는 것이 목표였습니다.",
+      "stack": [
+        "Claude Code",
+        "Python",
+        "Vanilla JS · Canvas",
+        "Unity YAML",
+        "Git"
+      ],
+      "link": "https://assetsorter-demo.pages.dev",
+      "linkLabel": "웹 체험판",
+      "thumb": "uploads/works/assetsorter-thumb-v2.jpg",
+      "visible": true,
+      "createdAt": "2026-12-06T09:00:00.000Z",
+      "updatedAt": "2026-12-06T12:00:00.000Z",
+      "pdf": "uploads/works/assetsorter.pdf",
+      "pdfName": "에셋_관리기_AssetSorter_기획서.pdf",
+      "pdfSize": "2319151",
+      "video": "https://www.youtube.com/watch?v=7i1HmES2fQk",
+      "extraLinks": [
+        {
+          "label": "GitHub 저장소",
+          "url": "https://github.com/junhy96/AssetEditor"
+        }
+      ]
     },
     {
       "id": "w-gamedesign-workbench",
@@ -1168,46 +1159,6 @@
         {
           "label": "메이플 길드 봇 영상",
           "url": "https://www.youtube.com/watch?v=YvJER0d76zw"
-        }
-      ]
-    },
-    {
-      "id": "w-assetsorter",
-      "title": "AssetSorter (에셋 정리 도우미)",
-      "subtitle": "도트 에셋 정리 · 애니메이션 겹치기 · 판정 편집 · 유니티 내보내기 툴",
-      "category": "로컬 웹 툴",
-      "year": "2026",
-      "docType": "툴 제작",
-      "tags": [
-        "에셋 파이프라인",
-        "스프라이트 애니메이션",
-        "유니티 내보내기"
-      ],
-      "summary": "itch.io 도트 에셋 팩을 통째로 넣으면 종류를 나누고 시트를 프레임으로 자르며, 여러 애니메이션을 겹치고 판정·이벤트를 붙여 유니티로 바로 내보내는 툴",
-      "description": "팩 종류와 칸 크기를 자동으로 판단하고, 틈 없이 붙은 프레임 시트도 이름 짝과 모양·색이 닮았는지 보고 나눕니다.\n겹치기 타임라인으로 줄(레이어)마다 애니메이션을 넣어 새 애니메이션을 만듭니다. 빈 시간, 프레임별 넣기 체크, 크기·좌표 조절을 할 수 있습니다.\n공격·피격 판정 상자를 자동으로 만들고 끌어서 고칩니다. 프레임 이벤트(타격·효과·소리), 어니언 스킨, Ctrl+Z 되돌리기도 있습니다.\n유니티용 .png·.meta·.anim·.controller·.prefab을 만들고, 시트 + JSON 한 양식으로 내보내 다른 겹치기에 다시 넣을 수 있습니다.\n검증: 유니티 6에서 기본 .anim 내보내기를 불러 오류 0, 유니티가 직접 만든 .anim과 내용이 같았습니다. 자동 규칙을 바꿀 때마다 팩 9개를 전후로 비교했고(바뀐 팩 2개, 나머지 7개 그대로), 겹친 결과를 다시 넣었을 때 판정 상자 좌표가 원래 줄들과 같았습니다.\nAI 활용과 내 판단: Claude Code로 1인 개발했습니다(2026-12-04~05). 코드는 AI가 쓰고, 기능 요구·보안 규칙·검증 기준은 제가 정했습니다. 첫 자동 나누기 규칙이 기차 한 칸, 스크롤바까지 잘못 자르는 것을 직접 찾아 규칙을 고치게 했고, 받은 팩 그림은 AI 서비스에 올리지 않고 숫자로만 확인했습니다.",
-      "why": "도트 에셋 팩은 파일이 수천 개라(키보드 팩 3,620개, UI 팩 약 4,600장) 시트를 칸으로 자르고, 프레임 시간을 맞추고, 엔진에 넣는 일을 손으로 반복해야 했습니다.\n몸·무기·이펙트를 따로 받은 애니메이션을 겹쳐 보고 판정 상자를 붙일 도구도 없었습니다.",
-      "intent": "원본은 건드리지 않고, 팩을 넣으면 바로 보고 재생하고 내보내게 하고자 했습니다.\n2D 도트 액션 게임 제작 경험을 바탕으로 줄마다 겹치기, 시간이 길면 긴 칸, 프레임별 판정·이벤트 같은 작업 방식을 직접 설계했습니다.\n자동으로 정하되 사람이 고칠 수 있게 하고, 고친 것은 기억해 같은 모양 파일에 함께 적용하는 것이 목표였습니다.",
-      "stack": [
-        "Claude Code",
-        "Python",
-        "Vanilla JS · Canvas",
-        "Unity YAML",
-        "Git"
-      ],
-      "link": "https://assetsorter-demo.pages.dev",
-      "linkLabel": "웹 체험판",
-      "thumb": "uploads/works/assetsorter-thumb-v2.jpg",
-      "visible": true,
-      "createdAt": "2026-12-06T09:00:00.000Z",
-      "updatedAt": "2026-12-06T12:00:00.000Z",
-      "pdf": "uploads/works/assetsorter.pdf",
-      "pdfName": "에셋_관리기_AssetSorter_기획서.pdf",
-      "pdfSize": "2319151",
-      "video": "https://www.youtube.com/watch?v=7i1HmES2fQk",
-      "extraLinks": [
-        {
-          "label": "GitHub 저장소",
-          "url": "https://github.com/junhy96/AssetEditor"
         }
       ]
     },
