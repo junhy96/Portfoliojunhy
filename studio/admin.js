@@ -960,6 +960,7 @@
     String(raw || '').trim().toLowerCase().replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 40);
   const presetUrl = (tag) => `${SITE_ROOT}?from=${encodeURIComponent(tag)}`;
   let prEditing = null; // 불러와서 고치는 중인 프리셋의 이름표
+  let prSnap = null; // 불러올 때(또는 마지막으로 저장할 때)의 그 프리셋 내용. 저장할 때 그 사이 바뀌었는지 비교
   const copyText = async (text) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -1116,6 +1117,7 @@
   }
   function prReset() {
     prEditing = null;
+    prSnap = null;
     prSite();
     $('#pr-title').textContent = '새 프리셋 만들기';
     $('#pr-create').textContent = '프리셋 생성';
@@ -1128,8 +1130,23 @@
     prOrderNote();
     prSlots();
   }
-  function prLoad(l) {
+  async function prLoad(l) {
+    // 오래 열어 둔 화면이면 옛 내용이 불러와지지 않게, 불러올 때마다 저장소의 최신 프리셋을 다시 받음
+    try {
+      const fresh = await store.readData();
+      const links = fresh?.settings?.links || [];
+      db.settings.links = links;
+      const now = links.find((x) => x.tag === l.tag);
+      if (!now) {
+        prSlots();
+        return toast(`‘${l.name || l.tag}’ 프리셋은 다른 곳에서 지워졌어요.`, true);
+      }
+      if (JSON.stringify(now) !== JSON.stringify(l)) toast('이 프리셋이 다른 곳에서 바뀌어 있어서 최신 내용으로 불러왔어요.');
+      l = now;
+      prSlots();
+    } catch {}
     prEditing = l.tag;
+    prSnap = JSON.stringify(l);
     prSite(l.site);
     $('#pr-title').textContent = `‘${l.name || l.tag}’ 고치기`;
     $('#pr-create').textContent = '프리셋 저장';
@@ -1209,19 +1226,30 @@
     const btn = $('#pr-create');
     btn.disabled = true;
     const old = prEditing;
+    const snap = prSnap;
+    let saved = null;
     try {
       await save(`${old ? '링크 프리셋 수정' : '링크 프리셋 생성'}: ${preset.name}`, (d) => {
         const list = d.settings.links || [];
         const i = list.findIndex((x) => x.tag === (old || tag));
+        // 안전장치 1: 불러온 뒤 그 프리셋이 다른 창 · 다른 곳에서 바뀌었으면 덮어쓰지 않음 (오래 열어 둔 화면의 옛 내용으로 덮는 것 방지)
+        if (old && i > -1 && snap && JSON.stringify(list[i]) !== snap) throw new Error(`‘${list[i].name || list[i].tag}’ 프리셋이 불러온 뒤에 다른 곳에서 바뀌었어요. 덮어쓰지 않았어요. 「불러오기」를 다시 눌러 최신 내용으로 고쳐 주세요.`);
+        // 안전장치 2: 다른 프리셋과 같은 이름이면 저장하지 않음 (다른 프리셋 내용이 엉뚱한 자리에 들어가는 것 방지)
+        const twin = list.find((x, k) => k !== i && (x.name || x.tag) === preset.name);
+        if (twin) throw new Error(`‘${preset.name}’ 이름은 다른 프리셋(?from=${twin.tag})이 쓰고 있어요. 그 프리셋을 고치려면 그 프리셋의 「불러오기」를 눌러 주세요.`);
         // 편집 칸이 없는 값(show: 이 링크에서만 보일 작업물, order: 작업물 순서)은 그대로 둠
         if (i > -1) {
           const { name: _n, tag: _t, hide: _h, site: _s, show: _w, order: _o, ...keep } = list[i];
           list[i] = { ...keep, ...preset };
+          saved = list[i];
+        } else {
+          list.push(preset);
+          saved = preset;
         }
-        else list.push(preset);
         d.settings.links = list;
       });
       prEditing = tag;
+      prSnap = saved ? JSON.stringify(saved) : null;
       $('#pr-title').textContent = `‘${preset.name}’ 고치기`;
       btn.textContent = '프리셋 저장';
       $('#pr-reset').hidden = false;
