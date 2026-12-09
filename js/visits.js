@@ -5,7 +5,7 @@
  * - 관리자 본인 브라우저, 추적 거부(Do Not Track) 설정, 관리자 미리보기(?embed)는 기록하지 않음
  * - 사이트 본체(main.js)와 따로 뜸: 이 파일이 막혀도 사이트는 열리고, 본체가 열리는 화면에서 멈춰도 기록은 남음
  */
-import { sourceTag } from './from-tag.js?v=202612081505';
+import { sourceTag } from './from-tag.js?v=202612090131';
 
 const COLUMNS = ['visitor', 'session', 'type', 'section', 'theme', 'x', 'y', 'target', 'device', 'vw', 'vh', 'referrer', 'lang', 'tz'];
 const MAX_CLICKS = 300;
@@ -37,6 +37,8 @@ function describe(target) {
 
 export function initAnalytics(cfg, probe = {}) {
   if (!cfg?.url || !cfg?.key) return;
+  // 내 컴퓨터에서 미리 볼 때(localhost · 파일로 열기)는 기록하지 않음: 실제 방문 통계에 섞이지 않게
+  if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(location.hostname)) return;
   if (new URLSearchParams(location.search).has('embed')) return;
   try {
     if (localStorage.getItem('pf-notrack') === '1') return;
