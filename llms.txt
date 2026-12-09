@@ -37,6 +37,7 @@
 - Lua Script 60
 - Python · VBA 60
 - Blender 60
+- C# · .NET 40
 
 ## 작업물
 
