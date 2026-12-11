@@ -18,6 +18,7 @@
   const heat = { section: 'hero', device: 'desktop' };
   // 링크(프리셋)별 보기: '' = 전체, '-' = 꼬리표 없이 들어온 방문, 그 밖 = ?from= 꼬리표
   let tagFilter = '';
+  const openVisits = new Set(); // 최근 방문 표에서 펼친 방문 (session id)
   let presetNames = null; // 꼬리표 → 프리셋 이름 (data/site.json의 links)
   const NO_TAG = '-';
 
@@ -658,7 +659,10 @@
   function renderVisits(cur) {
     const readTime = new Map(readsOf(cur).map((r) => [readKey(r.session, r.title), r.sec]));
     const bySession = new Map();
+    const evOf = new Map(); // 방문(세션)마다 모든 기록 (시간순): 펼쳐서 볼 때 씀
     cur.forEach((e) => {
+      if (!evOf.has(e.session)) evOf.set(e.session, []);
+      evOf.get(e.session).push(e);
       if (!bySession.has(e.session)) bySession.set(e.session, { id: e.session, t: e.t, device: null, ref: null, tag: null, sections: [], pdfs: [], clicks: 0, left: false, dur: 0, act: 0, auto: false, ready: null, blocked: [] });
       const s = bySession.get(e.session);
       if (e.type === 'view') Object.assign(s, { t: e.t, device: e.device, ref: e.referrer, tag: e.target, vw: e.vw, vh: e.vh, tz: e.tz, lang: e.lang });
@@ -726,19 +730,76 @@
       s.blocked.forEach((b) => cell.append(issueBadge(b)));
       return cell;
     };
+    // 이 방문에서 한 일 (시간순): 화면 이동 · 클릭한 곳 · 연 PDF · 읽은 시간 · 나감
+    const hms = (t) => `${pad(t.getHours())}:${pad(t.getMinutes())}:${pad(t.getSeconds())}`;
+    const since = (t, t0) => {
+      const sec = Math.max(0, Math.round((t - t0) / 1000));
+      return `+${Math.floor(sec / 60)}:${pad(sec % 60)}`;
+    };
+    const where = (k) => label[k] || k || '';
+    const pos = (e) => (e.x != null && e.y != null ? `화면 가로 ${Math.round(e.x * 100)}% · 세로 ${Math.round(e.y * 100)}%` : '');
+    const stepOf = (e, s) => {
+      switch (e.type) {
+        case 'view': return ['들어옴', [s.tag ? `링크 ${s.tag}` : '', dev[e.device] || '', e.vw && e.vh ? `${e.vw}×${e.vh}` : '', e.referrer ? `${e.referrer}에서` : '직접 방문'].filter(Boolean).join(' · ')];
+        case 'section': return ['화면', `${where(e.section)}(으)로 이동`];
+        case 'click': return ['클릭', `${where(e.section)} 화면: ${e.target || '버튼 아닌 빈 곳'}`, e.target ? '' : pos(e)];
+        case 'pdf': return ['PDF', `열기: ${e.target || ''}`];
+        case 'read': return ['읽음', `${e.target || ''} · ${fmtDur(e.dur || 0)}${e.pages ? ` · ${e.page || 1}/${e.pages}쪽까지` : ''}`];
+        case 'leave': return ['나감', `머문 시간 ${fmtDur(e.dur || 0)} · ${e.act ? `조작 ${fmt(e.act)}회` : '조작 없음'}`];
+        case 'blocked': return ['막힘', e.target || ''];
+        default: return [e.type || '기록', e.target || ''];
+      }
+    };
+    const detailRow = (s) => {
+      const evs = evOf.get(s.id) || [];
+      const t0 = evs[0]?.t || s.t;
+      const list = h('ol', { className: 'v-steps' });
+      evs.forEach((e) => {
+        const [kind, text, note] = stepOf(e, s);
+        list.append(
+          h('li', { className: `v-step k-${e.type}` },
+            h('span', { className: 't num', textContent: hms(e.t), title: '처음 들어온 뒤 ' + since(e.t, t0) }),
+            h('span', { className: 'd num', textContent: since(e.t, t0) }),
+            h('span', { className: 'k', textContent: kind }),
+            h('span', { className: 'x', textContent: text }, note ? h('span', { className: 'muted', textContent: ' ' + note }) : ''))
+        );
+      });
+      if (!evs.length) list.append(h('li', { className: 'muted', textContent: '이 기간 안의 기록이 없어요' }));
+      const tr = h('tr', { className: 'v-detail' }, h('td', { colSpan: 8 }, list));
+      tr.hidden = !openVisits.has(s.id);
+      return tr;
+    };
+    const visitRow = (s, cells) => {
+      const tr = h('tr', { className: 'v-row', tabIndex: 0, title: '눌러서 이 방문에서 한 일 보기' }, ...cells);
+      const detail = detailRow(s);
+      tr.setAttribute('aria-expanded', String(!detail.hidden));
+      const toggle = () => {
+        detail.hidden = !detail.hidden;
+        tr.setAttribute('aria-expanded', String(!detail.hidden));
+        if (detail.hidden) openVisits.delete(s.id);
+        else openVisits.add(s.id);
+      };
+      tr.addEventListener('click', toggle);
+      tr.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle();
+        }
+      });
+      return [tr, detail];
+    };
     tbody.replaceChildren(
-      ...rows.map((s) =>
-        h(
-          'tr', {},
-          h('td', { className: 'num', textContent: `${s.t.getMonth() + 1}.${s.t.getDate()} ${pad(s.t.getHours())}:${pad(s.t.getMinutes())}` }),
+      ...rows.flatMap((s) =>
+        visitRow(s, [
+          h('td', { className: 'num' }, h('span', { className: 'v-caret', textContent: '▸' }), `${s.t.getMonth() + 1}.${s.t.getDate()} ${pad(s.t.getHours())}:${pad(s.t.getMinutes())}`),
           h('td', { className: s.tag ? 'tag' : '', textContent: s.tag || '—' }),
           h('td', { title: [s.vw && s.vh ? `화면 ${s.vw}×${s.vh}` : '', s.tz ? `시간대 ${s.tz}` : '', s.lang ? `언어 ${s.lang}` : ''].filter(Boolean).join(' · ') }, dev[s.device] || '—', envText(s) ? h('span', { className: 'env', textContent: envText(s) }) : ''),
           h('td', { textContent: s.ref || '직접 방문' }),
           h('td', { textContent: s.sections.map((k) => label[k] || k).join(' → ') || '—' }),
           stayCell(s),
           h('td', { textContent: s.pdfs.map((t) => (readTime.get(readKey(s.id, t)) ? `${t} (${fmtDur(readTime.get(readKey(s.id, t)))})` : t)).join(', ') || '—' }),
-          h('td', { className: 'num', textContent: fmt(s.clicks) })
-        )
+          h('td', { className: 'num', textContent: fmt(s.clicks) }),
+        ])
       )
     );
   }

@@ -316,6 +316,21 @@ table.visits td .env { display: block; margin-top: 2px; font-size: 11px; color: 
 .v-badge { margin-left: 6px; font-size: 11px; padding: 1px 7px; white-space: nowrap; vertical-align: 1px; }
 .v-badge.warn { color: #e6c06a; border-color: rgba(230, 192, 106, .45); }
 .v-badge.bad { color: #f08a82; border-color: rgba(208, 87, 79, .55); }
+/* 최근 방문: 행을 누르면 그 방문에서 한 일 (시간순) */
+table.visits tr.v-row { cursor: pointer; }
+table.visits tr.v-row:hover td, table.visits tr.v-row[aria-expanded="true"] td { background: rgba(255, 255, 255, .03); }
+table.visits tr.v-row:focus-visible { outline: 2px solid var(--fg-3); outline-offset: -2px; }
+.v-caret { display: inline-block; width: 1em; color: var(--fg-3); transition: transform .15s; }
+tr.v-row[aria-expanded="true"] .v-caret { transform: rotate(90deg); }
+table.visits tr.v-detail td { padding: 6px 12px 16px 28px; background: rgba(255, 255, 255, .03); }
+.v-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.v-step { display: grid; grid-template-columns: 64px 48px 40px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.v-step .t, .v-step .d { color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.v-step .k { font-size: 12px; color: var(--fg-2); }
+.v-step.k-click .k, .v-step.k-pdf .k, .v-step.k-read .k { color: var(--fg); font-weight: 600; }
+.v-step.k-blocked .k { color: #f08a82; }
+.v-step .x { overflow-wrap: anywhere; }
+@media (max-width: 700px) { .v-step { grid-template-columns: 56px 40px minmax(0, 1fr); } .v-step .d { display: none; } }
 @media (max-width: 900px) { .linkmaker-row { grid-template-columns: 1fr; } }
 
 /* 스킬 차트 편집기 */
