@@ -29,7 +29,10 @@
 - Excel 100
 - PowerPoint 100
 - Unreal Engine 5 90
+- Orca · AI 오케스트레이션 80
+- LoRA 파인튜닝 80
 - MySQL 80
+- SQL 80
 - Confluence 80
 - Jira · Redmine 80
 - SVN · Git 80
